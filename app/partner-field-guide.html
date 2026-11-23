@@ -407,6 +407,15 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .code .ln:hover{background:var(--sunk)}
 .code .ln.on{background:var(--signal-soft);border-left-color:var(--signal)}
 /* storefront race, ecosystem */
+.stackbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--sunk);margin:6px 0 10px}
+.stackbar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.gcal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.gcm{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border:0;background:transparent;color:var(--ink);padding:0;font-size:12px}
+.gcm .gbar{width:70%;height:var(--h);border-radius:6px 6px 2px 2px;background:linear-gradient(var(--signal),var(--accent));opacity:.55;transition:opacity .3s,transform .3s;animation:rise .5s both}
+.gcm[aria-pressed="true"] .gbar{opacity:1;transform:scaleX(1.12)}
+.gcm[aria-pressed="true"] b{color:var(--accent)}
+@media (max-width:520px){.gcm{font-size:10px}}
 .pcapp{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
 .pcbar{display:flex;gap:12px;align-items:center;padding:9px 14px;background:var(--sunk);border-bottom:1px solid var(--line);min-width:0}
 .pcbar .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
@@ -522,6 +531,8 @@ const CHAPTERS = [
   {id:'incidents', t:'When things go wrong', g:'Partner business'},
   {id:'gtm', t:'GTM & co-sell', g:'Partner business'},
   {id:'hypergtm', t:'Hyperscaler partner GTM', g:'Partner business'},
+  {id:'marketplace', t:'Marketplace & private offers', g:'Partner business'},
+  {id:'cloudgtm', t:'Cloud GTM playbook', g:'Partner business'},
   {id:'opps', t:'Opportunity lifecycle', g:'Partner business'},
   {id:'sales', t:'Sales essentials', g:'Partner business'},
   {id:'value', t:'Business value realisation', g:'Partner business'},
@@ -991,6 +1002,16 @@ const RACI = [
 ];
 
 const GLOSSARY = [
+  ['Listing fee','What AWS Marketplace keeps from each sale: 3% for SaaS public offers, 20% for AMI/container/ML, private offers 3%/2%/1.5% by size, 1.5% on renewals.'],
+  ['CPPO','Channel Partner Private Offer: a reseller sells an ISV’s Marketplace product at its own price under a selling authorization.'],
+  ['Selling authorization','An ISV’s permission for a channel partner to resell its Marketplace product at a wholesale price.'],
+  ['Future-dated agreement','A private offer accepted now that starts on a later date, often used for early renewals.'],
+  ['Express private offer','A private offer a buyer builds from the seller’s published rate card for standard deals.'],
+  ['SCMP','Standard Contract for AWS Marketplace: a standard licence many buyers pre-approve.'],
+  ['Deployed on AWS','Marketplace products that run fully on AWS; since May 2025 only these count toward buyers’ AWS commitments.'],
+  ['ICP','Ideal customer profile: the type of company and buyer most likely to buy and succeed.'],
+  ['Sourced vs influenced pipeline','Sourced: a motion created the opportunity. Influenced: it helped an existing one.'],
+  ['Pipeline coverage','Pipeline value divided by the revenue target; 3× is a common rule of thumb.'],
   ['Opportunity invitation','An AWS-originated referral waiting in Partner Central. Must be accepted or rejected within 5 business days.'],
   ['Opportunity Quality Score','A 0–100 score AWS gives approved opportunities based on business problem, next steps, primary need and solution fields.'],
   ['Co-sell motion','How AWS engages on an opportunity: AWS field-engaged, agent-engaged or partner-led.'],
@@ -1249,6 +1270,9 @@ const GLOSSARY = [
 ];
 
 const QUIZ = [
+  ['A customer accepted your $500,000 SaaS private offer (new, not a renewal). What is the listing fee?',['20%','3%','1.5%','0%'],1,'Private offers under $1M: 3%. $1M–$10M: 2%. $10M+: 1.5%. Renewals: 1.5%.'],
+  ['A buyer accepted a Marketplace private offer. Should you also send them an invoice from QuickBooks?',['Yes, always','No: AWS invoices the buyer and pays you a disbursement net of fees','Only for SaaS','Only if they ask'],1,'Sending your own invoice would double-bill the customer.'],
+  ['In a CPPO, who sets the final price the buyer pays?',['AWS','The channel partner, by marking up the ISV’s wholesale price','The buyer','Nobody'],1,'The ISV sets the wholesale price; the partner adds its markup.'],
   ['How long do you have to accept or reject an AWS opportunity invitation?',['24 hours','5 business days','30 days','No limit'],1,'Unanswered invitations are removed after 5 business days.'],
   ['A fund request attachment is Quarantined. What usually fixes it?',['Upload it again','Remove spreadsheet formulas or convert it to PDF','Email AWS','Delete the fund request'],1,'Files with formulas often fail the security scan.'],
   ['When does a fund request expire?',['On approval','30 days after the delivery end date','After one year','Never'],1,'You can self-extend the end date once, up to 90 days, if delivery slips.'],
@@ -4605,6 +4629,8 @@ const PRACTICE = {
   recognition:{t:['Add 3 entries to the work log this week','Mark the things you own and their health','Calculate one impact in money with the calculators'], ex:'Every Friday you log 2 wins in 2 minutes. At review time, the exported summary shows 26 wins with numbers.'},
   hypergtm:{t:['Count your co-sell submissions in the last 90 days (target: 3+)','Ask your alliance lead whether PRM attribution is live and validated','Score one live opportunity with the PSQL scorer before it goes into ACE'], ex:'A software partner had a live listing and zero pipeline for six months. After briefing two PDMs, submitting four qualified co-sell opportunities and running two field enablement sessions, the first AWS seller introduction arrived in week seven.'},
   cloudfin:{t:['Read the AWS segment in Amazon’s latest quarterly results (revenue, operating income, backlog)','Run the money-flow calculator with a real (anonymized) customer’s numbers','Explain to a colleague why AWS funds partner projects'], ex:'A sales colleague asks why AWS gave $60K of migration funding. You show the money-flow calculator: $600K/year of new usage for several years makes the funding a small investment for AWS.'},
+  marketplace:{t:['Open your company’s Marketplace listing and run the listing quality check in this chapter','Pull last month’s disbursement report and match every deposit to an offer, line by line','Write a one-page “how to accept our private offer” guide for buyers'], ex:'A $120,000 private offer is accepted. You don’t invoice the customer (AWS does). On the 9th of next month $116,400 lands: the 3% listing fee explains the gap. You match it to the offer ID and book the fee.'},
+  cloudgtm:{t:['Fill in the positioning builder for your company’s top offer and share it with sales','Use the funnel calculator with this year’s revenue target','Ask your manager which two GTM motions matter most this quarter'], ex:'Your team wants $1.2M from co-sell this year. With $60k deals and a 30% win rate you need 67 opportunities in ACE, about 6 a month. That turns a vague goal into a weekly pipeline number.'},
   pcentral:{t:['Log in to Partner Central and find the invitations list: is anything older than 3 business days?','Export your open opportunities and mark every one with no update in 30 days','Open the funding dashboard and list each fund request’s stage, expiry date and next action'], ex:'Monday 9 a.m.: you find two AWS referrals expiring tomorrow, one opportunity on Action Required since last week, and an MDF claim 5 days from expiry. Fifteen minutes in Partner Central saves two deals and a few thousand dollars.'},
   incidents:{t:['Find out which support setup each of your top 5 clients has: direct, resold, MSP, SOW or SaaS','Ask for (or start) the contact sheet: on-call numbers, AWS Support plan per account, root email and MFA holder','Save the four comms templates from this chapter where the team can find them at 2 a.m.'], ex:'A client calls at 8 a.m.: “our site was down overnight, who pays?” You check: their account is resold, the outage was an AWS service event, the partner’s MSP fee covers response. You help claim the AWS credit via a Support case and pass it through as a QuickBooks credit memo.'},
   whouses:{t:['Open three companies in your customers’ industries and note which AWS services they use','Ask your sales team which pattern (all-in, hybrid, multi-cloud, specific workloads) fits your top 5 customers','Find one customer whose app could “add AWS through code” (e.g. Bedrock or S3) without migrating'], ex:'A manufacturing prospect says “we’ll never move to the cloud”. You show the Volkswagen pattern: keep factories and core systems, put the factory data platform on AWS. The conversation moves from “migration” to “one high-value workload”.'},
@@ -6208,6 +6234,420 @@ document.addEventListener('change', e=>{ const t=e.target;
   if(t.id==='frStart'||t.id==='frEnd') calcFrDates();
 });
 
+/* ================= AWS MARKETPLACE: LISTINGS & PRIVATE OFFERS ================= */
+function mkMoneySVG(){ const W=900,H=300;
+  const N=[[110,170,'Buyer','accepts offer, pays on AWS bill','var(--signal)'],[430,170,'AWS Marketplace','bills · collects · taxes · disburses','var(--accent)'],[750,90,'ISV (software seller)','gets price − listing fee','var(--violet)'],[750,250,'Channel partner (CPPO)','keeps its markup','var(--good)'],[430,42,'Private offer','price · term · EULA · schedule','var(--muted)']];
+  const E=[['M650 90 C 590 90, 590 42, 530 42',0,'var(--violet)'],['M850 250 C 895 250, 895 42, 530 42',0,'var(--good)'],['M330 42 C 200 42, 110 70, 110 140',0,'var(--muted)'],['M210 170 H 330',1,'var(--signal)'],['M530 170 C 590 170, 590 90, 650 90',1,'var(--signal)'],['M530 170 C 590 170, 590 250, 650 250',1,'var(--signal)']];
+  let g=''; E.forEach(([p,money,c],i)=>{ g+=`<path d="${p}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`;
+    if(!RM) g+=`<g opacity="0"><circle r="9" fill="${money?'var(--signal)':c}"/>${money?'<text y="3.5" text-anchor="middle" style="font-size:9px;font-weight:800;fill:var(--surface)">$</text>':''}<set attributeName="opacity" to="1" begin="${i*.4}s"/><animateMotion dur="2.4s" begin="${i*.4}s" repeatCount="indefinite" path="${p}"/></g>`; });
+  [[600,24,'CREATE OFFER'],[190,30,'OFFER SENT'],[270,160,'PAYS'],[612,174,'DISBURSES']].forEach(l=>g+=`<text x="${l[0]}" y="${l[1]}" text-anchor="middle" style="fill:var(--muted);font-size:10px;font-family:var(--mono)">${l[2]}</text>`);
+  N.forEach((n,i)=>{ g+=`<g data-mkrole="${i}" role="button" tabindex="0" aria-label="${n[2]}" style="cursor:pointer"><rect x="${n[0]-100}" y="${n[1]-30}" width="200" height="60" rx="16" fill="var(--surface)" stroke="${n[4]}" stroke-width="2.5"/><text x="${n[0]}" y="${n[1]-4}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:13px">${n[2]}</text><text x="${n[0]}" y="${n[1]+14}" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">${n[3]}</text></g>`; });
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:680px" role="img" aria-label="ISV or channel partner creates a private offer for the buyer; the buyer pays AWS; AWS disburses to the ISV and channel partner net of the listing fee">${g}</svg></div>`; }
+const MKROLES = [
+  ['Buyer','Accepts a public listing or a private offer from inside their own AWS account. Pays on the AWS bill. Procurement often treats AWS as an already-approved vendor, so deals close faster.',['Gives you the AWS account ID the offer must target','Accepts before the offer expiry date','Eligible purchases can count toward their AWS commitment']],
+  ['AWS Marketplace','The marketplace operator: hosts listings, bills the buyer, collects the money, handles tax as marketplace facilitator where the law requires it, and disburses to sellers minus the listing fee.',['Disburses only after it collects from the buyer','Teams: Private Offer Success Team (POST) for offers, Managed Catalog Operations (MCO) for listings']],
+  ['ISV (software seller)','Owns the product and the listing. Creates private offers directly, or authorizes channel partners to resell with a wholesale price.',['Receives the contract value minus the listing fee','Registers tax and banking details before any money arrives']],
+  ['Channel partner (CPPO)','A reseller or consulting partner authorized by the ISV. Marks up the wholesale price and owns the customer relationship and terms.',['Keeps the markup between wholesale and buyer price','No separate reseller fee; the ISV pays a 0.5% uplift on its listing fee']],
+  ['Offer & agreement','The offer is the deal on paper (price, duration, payment schedule, EULA, expiry). When the buyer accepts it, it becomes an agreement.',['Payment schedules can’t change after acceptance: replace with a new offer','Refunds and cancellations are handled from the Agreements page']]
+];
+let mkRole=1;
+function showMkRole(i){ mkRole=i; const r=MKROLES[i]; $('#mkRoleD').innerHTML=`<h3>${r[0]}</h3><p>${r[1]}</p><ul class="clean small">${r[2].map(x=>`<li>${x}</li>`).join('')}</ul>`; }
+
+/* Product types */
+const MKTYPES = [
+  {n:'SaaS', how:'Runs in the seller’s environment; buyer signs up through a registration page.', price:['Contract (pay upfront or by schedule)','Subscription / usage (metered monthly)','Contract with consumption (commit + overage)'], fee:'3% public; private 3% / 2% / 1.5% by size', work:'Integrate with AWS Marketplace APIs: register new customers, check entitlements, report usage.', ex:'A security or observability platform.'},
+  {n:'AMI', how:'A machine image the buyer launches as EC2 instances in their own account.', price:['Hourly / annual per instance','Free trial + BYOL'], fee:'20% public; private offers by size', work:'Build and scan the image; AWS checks it for security issues.', ex:'A firewall appliance or a hardened database server.'},
+  {n:'Container', how:'Container images or Helm charts deployed on the buyer’s ECS/EKS.', price:['Hourly, contract or usage'], fee:'20% public; private offers by size', work:'Publish images to the Marketplace registry; add metering if usage-based.', ex:'A Kubernetes monitoring agent.'},
+  {n:'ML models & algorithms', how:'Model packages deployed into the buyer’s Amazon SageMaker AI.', price:['Hourly inference / training'], fee:'20% public; private offers by size', work:'Package for SageMaker; data never leaves the buyer’s account.', ex:'A document-classification model.'},
+  {n:'Data products', how:'Data feeds and files through AWS Data Exchange, or data as a service.', price:['Subscription per term'], fee:'3%', work:'Publish datasets and revisions; keep them fresh.', ex:'Market prices, weather or healthcare reference data.'},
+  {n:'Professional services', how:'Consulting, implementation, managed services or training listed as a product.', price:['Private offers with custom pricing'], fee:'0.5% (0% when part of a qualifying multi-product solution from 1 Sep 2026)', work:'Describe scope clearly; usually sold as private offers.', ex:'A migration assessment or a 12-month managed service.'},
+  {n:'AI agents & tools', how:'Agents, tools and MCP-style integrations buyers can deploy or connect.', price:['Usually SaaS or container pricing'], fee:'Same as the deployment method (e.g. 3% for SaaS)', work:'Same integration as the underlying product type.', ex:'A customer-support AI agent.'},
+  {n:'Multi-product solutions', how:'Several offers (for example software + services) bundled so the buyer accepts them together.', price:['Offer set of 2–7 private offers for one buyer'], fee:'Each product’s own fee', work:'All offers in one currency, for one buyer account.', ex:'An ISV’s software plus a partner’s implementation.'}
+];
+let mkType=0;
+function showMkType(i){ mkType=i; const t=MKTYPES[i];
+  $('#mkTypeD').innerHTML=`<h3>${t.n}</h3><p>${t.how}</p><div class="cols"><div><div class="eyebrow">Pricing models</div><ul class="clean">${t.price.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="eyebrow">Listing fee</div><p class="small">${t.fee}</p><div class="eyebrow">Work to list</div><p class="small">${t.work}</p></div><div><div class="eyebrow">Example</div><p class="small">${t.ex}</p></div></div>`;
+  document.querySelectorAll('[data-mktype]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.mktype===i)); }
+
+/* Listing journey */
+const MKLIST = [
+  {t:'Register as seller', d:'Use the AWS account that will own your listings. Complete the public seller profile, then tax and banking details so you can be paid.', do:['Pick a company-owned account (not someone’s personal one)','Finish the tax interview and bank verification early'], check:['Seller profile public; tax & banking complete'], tools:['AWS Marketplace Management Portal / Partner Central']},
+  {t:'Choose type & pricing', d:'Decide how buyers will run it (SaaS, AMI, container…) and how they’ll pay (contract, usage, or both).', do:['Keep pricing dimensions simple: 1–3 units','Match the way you already sell (annual licence → contract)'], check:['Pricing approved by finance'], tools:['Pricing sheet']},
+  {t:'Integrate', d:'For SaaS: a registration (fulfillment) URL that recognises AWS buyers, entitlement checks for contracts, usage reports for metered pricing, and notifications for subscription changes.', do:['Engineering builds and tests the integration','Test with an allow-listed buyer account'], check:['A test purchase creates a working account'], tools:['Marketplace APIs, SNS notifications']},
+  {t:'Write the listing', d:'Title, short description, 3 highlights, long description, categories, support terms, refund policy, EULA (your own or the standard contract), videos and resources.', do:['Lead with the outcome, not the feature list','Add architecture diagram and customer proof'], check:['Spelling, links, logo, video all work'], tools:['Listing form, your video team']},
+  {t:'Limited visibility', d:'AWS reviews the listing. It first goes live in Limited state, visible only to your test accounts, so you can buy it end to end.', do:['Run a test purchase and cancel it','Fix anything AWS flags'], check:['Test buyer flow works start to finish'], tools:['AWS review, allow-listed accounts']},
+  {t:'Go public', d:'Request public visibility. Buyers can now find and buy it, and you can send private offers against it.', do:['Announce internally and to your AWS partner team','Link the listing to your solutions in Partner Central'], check:['Listing appears in search and your storefront'], tools:['Marketplace, Partner Central']},
+  {t:'Promote & sell', d:'A listing alone sells little. Drive buyers to it: co-sell with AWS, link offers to ACE opportunities, add the listing to campaigns, and collect reviews.', do:['Add a “Buy on AWS Marketplace” button to your website','Teach AWS sellers when to bring you in'], check:['Pipeline and private offers tracked monthly'], tools:['ACE, MDF, website, campaigns']}
+];
+
+/* Listing quality */
+const MKQ = [
+  ['Outcome-led title and description','Says what the buyer gets (“Cut cloud security alerts by 70%”), not just the product name.'],
+  ['Architecture diagram','Shows how it runs on AWS; AWS sellers and security teams look for this.'],
+  ['Customer proof','At least one case study, logo or review.'],
+  ['Demo video (2–3 min)','Your video skills directly improve conversion here.'],
+  ['Clear pricing or “contact for private offer”','No confusing dimensions.'],
+  ['Free trial or proof-of-concept path','Lowers the risk of a first purchase.'],
+  ['Linked to ACE and your solutions','So AWS sellers can attach it to opportunities.'],
+  ['“Buy on AWS Marketplace” on your website','Sends ready buyers straight to the listing.']
+];
+function renderMkQ(){ const n=MKQ.filter((_,i)=>$('#mkq'+i)?.checked).length, box=$('#mkQOut'); if(!box) return;
+  const lbl = n>=7?['Selling listing','var(--good)']:n>=4?['Getting there','var(--warn)']:['Zombie listing risk','var(--bad)'];
+  box.innerHTML=`<div style="display:flex;gap:14px;align-items:center">${ring(n/MKQ.length,80,9)}<div><b style="color:${lbl[1]};font-size:1.2rem">${lbl[0]}</b><br><span class="small muted">${n} of ${MKQ.length} quality signals</span></div></div><p class="small muted">A “zombie listing” is live but never sells because nobody drives buyers to it.</p>`; }
+
+/* Fee calculator */
+function mkFeePct(type, offer, tcv, cppo, kr, mps){
+  let p;
+  if(type==='ps') p = mps ? 0 : 0.5;
+  else if(offer==='public') p = (type==='server') ? 20 : 3;
+  else if(offer==='renewal') p = 1.5;
+  else p = tcv < 1e6 ? 3 : tcv < 1e7 ? 2 : 1.5;
+  return p + (cppo?0.5:0) + (kr?1:0); }
+function calcMkFee(){ const box=$('#mkFeeOut'); if(!box) return;
+  const type=$('#mxType').value, offer=$('#mxOffer').value, price=+$('#mxTcv').value||0, cppo=$('#mxCppo').checked, mk=+$('#mxMk').value||0, kr=$('#mxKr').checked, mps=$('#mxMps').checked;
+  if((type==='ps'||cppo) && offer==='public'){ $('#mxOffer').value='private'; return calcMkFee(); }
+  $('#mxMkWrap').hidden=!cppo; $('#mxMpsWrap').hidden = type!=='ps';
+  const wholesale = cppo ? price/(1+mk/100) : price, pct=mkFeePct(type,offer,wholesale,cppo,kr,mps), fee=wholesale*pct/100, isv=wholesale-fee, cp=price-wholesale;
+  const seg=[[isv,'ISV receives','var(--violet)'],[fee,'AWS listing fee','var(--accent)'],[cp,'Channel partner margin','var(--good)']].filter(s=>s[0]>0.5);
+  box.innerHTML=`<div class="eyebrow">Listing fee</div><div class="out">${pct.toFixed(1)}%</div>
+  <div class="stackbar">${seg.map(s=>`<i style="width:${(s[0]/price*100).toFixed(2)}%;background:${s[2]}" title="${s[1]}"></i>`).join('')}</div>
+  <div class="kv"><dt>Buyer pays (on AWS bill)</dt><dd class="mono">${money(price)}</dd>${cppo?`<dt>Wholesale price to partner</dt><dd class="mono">${money(wholesale)}</dd>`:''}<dt><span class="sw" style="background:var(--accent)"></span>AWS listing fee</dt><dd class="mono">−${money(fee)}</dd><dt><span class="sw" style="background:var(--violet)"></span>ISV disbursement</dt><dd class="mono">${money(isv)}</dd>${cppo?`<dt><span class="sw" style="background:var(--good)"></span>Channel partner keeps</dt><dd class="mono">${money(cp)}</dd>`:''}</div>
+  <p class="small muted">${cppo?'For CPPO the fee is charged on the wholesale price and deducted from the ISV’s disbursement. ':''}Fees from the AWS Marketplace seller guide (2026); always check the current page before quoting.</p>`; }
+
+/* Private offer lifecycle */
+const MKPO = [
+  {t:'Opportunity', d:'A real deal exists, ideally tracked in ACE, with agreed price and terms.', do:['Confirm the buyer will buy through Marketplace','Get the buyer’s AWS account ID(s) for the paying account'], check:['Account ID confirmed in writing'], tools:['CRM, ACE']},
+  {t:'Build the offer', d:'Pick the product, pricing dimensions, duration, payment schedule, EULA and offer expiry. Target up to about two dozen buyer accounts.', do:['Upfront, or installments (up to 86 payments)','Net terms: buyer default or Net 15–120','Standard contract (SCMP) speeds legal'], check:['Totals match the signed quote','Expiry gives the buyer enough time'], tools:['Partner Central / AMMP, Catalog API']},
+  {t:'Extend', d:'Publish and send the offer link. The buyer must be signed in to the targeted AWS account to see it.', do:['Send the link with a one-page “how to accept” guide','Link the offer to the ACE opportunity'], check:['Buyer can open the link (no 404)'], tools:['Email, Partner Central']},
+  {t:'Buyer accepts', d:'The buyer’s procurement reviews and accepts inside their AWS account. It becomes an agreement.', do:['Watch for the acceptance notification','Remind before the offer expires'], check:['Agreement ID recorded'], tools:['Notifications, Agreements page']},
+  {t:'Invoice & collect', d:'AWS invoices the buyer: right away for upfront, on schedule dates for installments, or on the monthly AWS bill for usage.', do:['Do NOT send your own invoice for the same amount','Record an open receivable from AWS instead'], check:['No duplicate invoice in QuickBooks'], tools:['AWS billing, QuickBooks']},
+  {t:'Disbursement', d:'After AWS collects, it pays you minus the listing fee. Default is monthly (around the 7th–10th); you can choose daily or a set monthly day.', do:['Match each deposit to the disbursement report line by line'], check:['Fee and amounts match the offer'], tools:['Seller reports, bank feed']},
+  {t:'Renew or expand', d:'Use renewal terms, a future-dated agreement for early renewals, or an agreement-based replacement offer to expand mid-term.', do:['Start renewals 90 days before end','Renewals carry a 1.5% fee'], check:['Renewal path agreed with buyer'], tools:['Agreements, Partner Central']}
+];
+
+/* Offer-type picker */
+const MKPICK = [
+  ['A new customer has agreed custom terms','Standard private offer','Build an offer for the buyer’s account(s) with your price, term, schedule and EULA.'],
+  ['A buyer wants a standard deal, fast, from your published rate card','Express private offer','AWS generates the offer when a qualified buyer builds it from your rate card (SaaS contract products).'],
+  ['The customer wants to sign the renewal now but start it later','Future-dated agreement','Accept now, start later (up to about three years out). Auto-renewal is turned off.'],
+  ['An existing customer wants more seats mid-term','Agreement-based (replacement) offer','Replaces the active agreement immediately; remaining old payments are cancelled.'],
+  ['A reseller owns the customer relationship','Channel partner private offer (CPPO)','The ISV gives a selling authorization; the partner marks up and extends the offer.'],
+  ['Software and services together, one approval','Multi-product solution (offer set)','2–7 private offers on different products, one buyer, one currency.'],
+  ['Keep the customer renewing on agreed terms','Renewal terms','AWS generates renewal offers each cycle unless either side opts out.']
+];
+
+/* Payment schedule builder */
+function calcMkSched(){ const box=$('#mkSchedOut'); if(!box) return; const tcv=+$('#msTcv').value||0, months=+$('#msTerm').value, fr=$('#msFreq').value, up=Math.min(100,+$('#msUp').value||0);
+  const per={upfront:months, annual:12, quarterly:3, monthly:1}[fr], n=Math.max(1,Math.ceil(months/per)), first=tcv*up/100, rest=(tcv-first);
+  let pays = fr==='upfront' ? [tcv] : (up>0 ? [first+rest/n, ...Array(n-1).fill(rest/n)] : Array(n).fill(tcv/n));
+  if(pays.length>86){ box.innerHTML='<p class="small" style="color:var(--bad)">More than 86 payments: AWS allows up to 86. Choose a longer interval.</p>'; return; }
+  const max=Math.max(...pays), W=Math.max(320,pays.length*26), H=150;
+  const bars=pays.map((p,i)=>{ const h=Math.max(3,p/max*110), x=10+i*((W-20)/pays.length); return `<rect class="gx" style="animation-delay:${i*30}ms" x="${x}" y="${120-h}" width="${Math.max(6,(W-20)/pays.length-6)}" height="${h}" rx="3" fill="${i===0?'var(--signal)':'var(--accent)'}"><title>Payment ${i+1}: ${money(p)}</title></rect>`; }).join('');
+  box.innerHTML=`<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W,600)}px" role="img" aria-label="${pays.length} payments">${bars}<line x1="0" y1="121" x2="${W}" y2="121" stroke="var(--line)"/><text x="10" y="140" style="fill:var(--muted);font-size:11px">Month 1</text><text x="${W-10}" y="140" text-anchor="end" style="fill:var(--muted);font-size:11px">Month ${months}</text></svg></div>
+  <div class="kv"><dt>Number of invoices</dt><dd class="mono">${pays.length}</dd><dt>First invoice</dt><dd class="mono">${money(pays[0])}</dd>${pays.length>1?`<dt>Then each</dt><dd class="mono">${money(pays[pays.length-1])}</dd>`:''}<dt>Buyer pays in total</dt><dd class="mono">${money(pays.reduce((a,b)=>a+b,0))}</dd></div>
+  <p class="small muted">Each installment is invoiced to the buyer on its date and disbursed to you after AWS collects it. The schedule can’t change once accepted.</p>`; }
+
+/* Commit retirement */
+function calcMkCommit(){ const box=$('#mkComOut'); if(!box) return; const c=+$('#mcC').value||0, cap=+$('#mcCap').value||0, buy=+$('#mcBuy').value||0, el=$('#mcEl').checked;
+  const max=c*cap/100, ret= el ? Math.min(buy,max) : 0, pct = c? ret/c*100 : 0;
+  box.innerHTML=`<div style="display:flex;gap:14px;align-items:center">${ring(Math.min(1,pct/100),80,9)}<div><div class="out">${money(ret)}</div><span class="small muted">of the ${money(c)} commitment retired by Marketplace (${pct.toFixed(1)}%)</span></div></div>
+  <div class="kv"><dt>Maximum Marketplace can retire</dt><dd class="mono">${money(max)}</dd><dt>Planned eligible purchases</dt><dd class="mono">${money(el?buy:0)}</dd><dt>Still to be met with AWS usage</dt><dd class="mono">${money(Math.max(0,c-ret))}</dd></div>
+  <p class="small muted">${el?'':'<b style="color:var(--bad)">Not eligible:</b> since May 2025, only products that run fully on AWS (“Deployed on AWS”) count. '}The share is set in each customer’s private pricing agreement; about 25% is common but not guaranteed. Marketplace purchases are paid at the vendor’s price.</p>`; }
+
+/* Troubleshooter */
+const MKFIX = [
+  ['Buyer gets a 404 on the offer link','They’re signed in to a different AWS account than the one the offer targets.','Confirm the account ID; ask them to sign in to that account, or re-target the offer.'],
+  ['“You already have an active contract”','The buyer has an existing agreement for the product.','Create an agreement-based (replacement) offer, or a future-dated agreement for renewals.'],
+  ['Offer expired before acceptance','The expiry date passed while procurement was reviewing.','Create a new offer with a realistic expiry; agree the timeline with procurement first.'],
+  ['Need to change the payment schedule','Schedules can’t be changed after acceptance.','Issue a replacement offer with the new schedule.'],
+  ['No disbursement arrived','AWS hasn’t collected from the buyer yet, or tax/banking setup is incomplete.','Check the collection status in reports and finish the tax and bank details.'],
+  ['Deposit smaller than the offer','Listing fee (and CPPO wholesale split) deducted.','Reconcile with the disbursement report; record the fee per your accountant’s rule.'],
+  ['CPPO offer currency error','The partner must use the currency set in the ISV’s selling authorization.','Recreate the offer in the authorized currency, or ask the ISV for a new authorization.'],
+  ['Customer wants to cancel or a refund','Agreement change needed.','Start it from the Agreements page: cancellations go to the buyer for approval (auto-approved after 7 days); refunds process after validation.']
+];
+
+/* Game: pick the offer */
+const MKGAME = [
+  ['A customer on a 12-month contract wants 50 more seats in month 5.',3],
+  ['A distributor will resell the ISV’s product to a bank it manages.',4],
+  ['The CFO wants to sign the renewal now so it’s in this year’s budget, starting in March.',2],
+  ['A brand-new customer agreed a 3-year deal with quarterly payments.',0],
+  ['The buyer wants the software plus the partner’s implementation approved in one go.',5],
+  ['A mid-size buyer wants the standard 1-year price without talking to sales.',1]
+];
+let mkgI=0, mkgScore=0, mkgDone=false;
+function renderMkg(){ const box=$('#mkgBox'); if(!box) return;
+  if(mkgI>=MKGAME.length){ box.innerHTML=`<span class="eyebrow">Result</span><div class="out">${mkgScore} / ${MKGAME.length}</div><p>${mkgScore>=5?'Deal desk ready: you pick the right offer every time.':mkgScore>=3?'Good start. Review the offer-type picker above.':'Walk through the offer types again, then retry.'}</p><div><button class="btn" type="button" id="mkgRestart">Play again</button></div>`; return; }
+  const q=MKGAME[mkgI]; mkgDone=false;
+  box.innerHTML=`<div style="display:flex;justify-content:space-between"><span class="eyebrow">Deal ${mkgI+1} of ${MKGAME.length}</span><span class="eyebrow">Score ${mkgScore}</span></div><div class="bar"><i style="width:${mkgI/MKGAME.length*100}%"></i></div><p style="margin:0"><b>${q[0]}</b></p><div class="chips">${MKPICK.map((p,i)=>`<button class="chip" type="button" data-mkg="${i}">${p[1]}</button>`).join('')}</div><div id="mkgFb"></div>`; }
+
+const MKTERMS = [['Listing','The product page buyers see; public or limited.'],['Private offer','Custom price and terms for named buyer accounts.'],['Agreement','What an offer becomes once the buyer accepts.'],['EULA / SCMP','End-user licence; SCMP is AWS’s Standard Contract for AWS Marketplace that many buyers pre-approve.'],['Pricing dimension','A unit you charge for: users, GB, requests, tiers.'],['Entitlement','What a contract buyer is allowed to use; your SaaS checks it.'],['Metering','Reporting usage to AWS so the buyer is billed for it.'],['Selling authorization','ISV permission for a channel partner to resell at a wholesale price.'],['Disbursement','AWS paying the seller after collecting from the buyer.'],['TCV','Total contract value; sets the private offer fee band.'],['Deployed on AWS','Products running fully on AWS; only these count toward buyer commitments since May 2025.'],['Private Marketplace','A buyer’s curated catalog of approved products for their employees.']];
+
+V.marketplace = () => `
+  <header class="section"><span class="eyebrow">Chapter 00 · Marketplace</span><h1>Marketplace: listings &amp; private offers</h1>
+  <p class="lede">AWS Marketplace lets customers buy software and services on their AWS bill. For a partner it’s a sales channel, a procurement shortcut and a finance process all at once. Here’s how listings get built, how private offers are made and accepted, how the money flows, and what you do in QuickBooks.</p></header>
+
+  <section class="section"><header><h2>Who does what, and where the money goes</h2><p class="muted">Click any box.</p></header>
+  <div class="card">${mkMoneySVG()}</div><div class="detail" id="mkRoleD"></div></section>
+
+  <section class="section"><header><h2>What can be listed?</h2><p class="muted">Eight kinds of product, each with its own delivery, pricing and fee.</p></header>
+  <div class="chips">${MKTYPES.map((t,i)=>`<button class="chip" type="button" data-mktype="${i}" aria-pressed="${i===mkType}">${t.n}</button>`).join('')}</div>
+  <div class="detail" id="mkTypeD"></div></section>
+
+  <section class="section"><header><h2>From idea to live listing</h2><p class="muted">Seven steps. Press play.</p></header>
+  ${flow('mklist', FLOWS.mklist = MKLIST, {pipe:true, label:'Step'})}</section>
+
+  <section class="section"><header><h2>Listing quality check</h2><p class="muted">Tick what your listing has. Listed is not selling.</p></header>
+  <div class="grid g2"><div class="card">${MKQ.map((q,i)=>`<label class="check"><input type="checkbox" id="mkq${i}" data-mkq="1"> <span><b>${q[0]}</b><br><span class="small muted">${q[1]}</span></span></label>`).join('')}</div><div class="card" id="mkQOut"></div></div></section>
+
+  <section class="section"><header><h2>Public listing vs private offer</h2></header>
+  <div class="grid g2"><div class="card"><span class="tag a" style="justify-self:start">Public</span><h4>Anyone can buy at list price</h4><ul class="clean small"><li>Self-serve, credit-card-like speed</li><li>Free trials and pay-as-you-go</li><li>Fee by type: 3% SaaS/data, 20% AMI/container/ML</li><li>Best for small teams and product-led growth</li></ul></div>
+  <div class="card tint"><span class="tag s" style="justify-self:start">Private</span><h4>Negotiated deal for named accounts</h4><ul class="clean small"><li>Custom price, term, payment schedule and contract</li><li>Most enterprise Marketplace revenue comes this way</li><li>Fee: 3% under $1M, 2% $1M–$10M, 1.5% above, 1.5% on renewals</li><li>Can count toward the buyer’s AWS commitment if eligible</li></ul></div></div></section>
+
+  <section class="section"><header><h2>Private offer lifecycle</h2><p class="muted">From agreed deal to cash in the bank. Press play.</p></header>
+  ${flow('mkpo', FLOWS.mkpo = MKPO, {pipe:true, label:'Step'})}</section>
+
+  <section class="section"><header><h2>Which offer type do I need?</h2><p class="muted">Click the situation that matches your deal.</p></header>
+  <div class="grid" style="gap:8px">${MKPICK.map((p,i)=>`<button type="button" class="opt" data-mkpick="${i}">${p[0]}</button>`).join('')}</div>
+  <div class="detail" id="mkPickD"><p class="small muted">Pick a situation.</p></div></section>
+
+  <section class="section"><header><h2>Fee &amp; payout calculator</h2><p class="muted">Change the product, offer type and value. The bar shows who gets what.</p></header>
+  <div class="grid g2"><div class="card">
+    <label class="field">Product type<select id="mxType" data-mkfee="1"><option value="saas">SaaS / data</option><option value="server">AMI / container / ML</option><option value="ps">Professional services</option></select></label>
+    <label class="field">Offer type<select id="mxOffer" data-mkfee="1"><option value="private">Private offer</option><option value="renewal">Private offer renewal</option><option value="public">Public listing</option></select></label>
+    <label class="field">Buyer price (total contract value) $<input type="number" id="mxTcv" data-mkfee="1" value="240000" min="0" step="10000"></label>
+    <label class="check"><input type="checkbox" id="mxCppo" data-mkfee="1"> <span>Sold by a channel partner (CPPO)</span></label>
+    <label class="field" id="mxMkWrap" hidden>Partner markup on wholesale %<input type="number" id="mxMk" data-mkfee="1" value="10" min="0" step="1"></label>
+    <label class="check"><input type="checkbox" id="mxKr" data-mkfee="1"> <span>Buyer in South Korea (+1%)</span></label>
+    <label class="check" id="mxMpsWrap" hidden><input type="checkbox" id="mxMps" data-mkfee="1"> <span>Part of a qualifying multi-product solution (0% from Sep 2026)</span></label>
+  </div><div class="card tint" id="mkFeeOut"></div></div></section>
+
+  <section class="section"><header><h2>CPPO: selling through a channel partner</h2><p class="muted">How a reseller sells an ISV’s product on Marketplace.</p></header>
+  ${flow('mkcppo', FLOWS.mkcppo = [
+    {t:'Selling authorization', d:'The ISV authorizes the partner to resell a product at a wholesale price: a recurring discount, a one-opportunity price, or time-bound.', do:['Agree the wholesale discount and reseller contract (standard RCMP or custom)'], check:['Both sides set up the service-linked role'], tools:['Partner Central “Partners” / AMMP']},
+    {t:'Partner builds offer', d:'The partner adds its markup, term, payment schedule, EULA and any services, in the ISV’s authorized currency.', do:['Link the offer to the ACE opportunity'], check:['Currency matches the authorization'], tools:['Selling authorizations → Create offer']},
+    {t:'Buyer accepts', d:'The buyer sees one private offer from the partner and accepts it in their AWS account.', do:['Send a short acceptance guide'], check:['Agreement created'], tools:['Buyer’s AWS account']},
+    {t:'AWS splits the money', d:'After collecting, AWS pays the ISV the wholesale price minus its listing fee (with the 0.5% CPPO uplift), and pays the partner its markup. No separate reseller fee.', do:['Partner and ISV each reconcile their disbursement'], check:['Split matches the authorization'], tools:['Disbursement reports']}
+  ], {pipe:true, label:'Step'})}</section>
+
+  <section class="section"><header><h2>Payment schedule builder</h2><p class="muted">Design how the buyer pays over the contract.</p></header>
+  <div class="grid g2"><div class="card">
+    <label class="field">Total contract value $<input type="number" id="msTcv" data-mksch="1" value="360000" min="0" step="10000"></label>
+    <label class="field">Term<select id="msTerm" data-mksch="1"><option value="12">12 months</option><option value="24">24 months</option><option value="36" selected>36 months</option></select></label>
+    <label class="field">Invoices<select id="msFreq" data-mksch="1"><option value="upfront">All upfront</option><option value="annual" selected>Annually</option><option value="quarterly">Quarterly</option><option value="monthly">Monthly</option></select></label>
+    <label class="field">Extra first payment (% of total)<input type="number" id="msUp" data-mksch="1" value="0" min="0" max="100" step="5"></label>
+  </div><div class="card" id="mkSchedOut"></div></div></section>
+
+  <section class="section"><header><h2>Why buyers like it: commitment retirement</h2><p class="muted">Big AWS customers commit to spend a set amount. Eligible Marketplace purchases can count toward part of it.</p></header>
+  <div class="grid g2"><div class="card">
+    <label class="field">Customer’s annual AWS commitment $<input type="number" id="mcC" data-mkcom="1" value="4000000" min="0" step="100000"></label>
+    <label class="field">Share Marketplace may retire (set in their agreement) %<input type="number" id="mcCap" data-mkcom="1" value="25" min="0" max="100" step="1"></label>
+    <label class="field">Planned Marketplace purchases $<input type="number" id="mcBuy" data-mkcom="1" value="1300000" min="0" step="50000"></label>
+    <label class="check"><input type="checkbox" id="mcEl" data-mkcom="1" checked> <span>Products are “Deployed on AWS” (eligible)</span></label>
+  </div><div class="card tint" id="mkComOut"></div></div>
+  <div class="grid g3"><div class="card"><h4>One bill</h4><p class="small">Software appears on the AWS invoice; no new vendor setup.</p></div><div class="card"><h4>Faster legal</h4><p class="small">Standard contract (SCMP) terms many legal teams pre-approve.</p></div><div class="card"><h4>Governance</h4><p class="small">Private Marketplace limits staff to approved products.</p></div></div></section>
+
+  <section class="section"><header><h2>Your finance routine for Marketplace deals</h2></header>
+  ${flow('mkfin', FLOWS.mkfin = [
+    {t:'Offer accepted', d:'Notification arrives with the agreement ID.', do:['Log offer ID, agreement ID, ACE ID and buyer account in the CRM'], check:['IDs in one place'], tools:['CRM']},
+    {t:'Record, don’t invoice', d:'AWS invoices the buyer. Sending your own invoice would double-bill.', do:['QuickBooks: record the sale as receivable from AWS Marketplace (per your accountant’s method)','Turn off automatic invoicing for that customer/project'], check:['No customer invoice sent'], tools:['QuickBooks']},
+    {t:'Disbursement lands', d:'Deposit = collected amount minus listing fee (and any CPPO split).', do:['Match deposit to the disbursement report','Book the listing fee as an expense'], check:['Gross − fee = deposit'], tools:['Bank feed, seller reports']},
+    {t:'Month-end', d:'Reconcile everything outstanding.', do:['List installments due next month','Chase anything AWS hasn’t collected yet'], check:['Receivable aging matches reports'], tools:['QuickBooks, reports']}
+  ], {pipe:true, label:'Step'})}</section>
+
+  <section class="section"><header><h2>Troubleshooter</h2></header>
+  <div class="grid" style="gap:8px">${MKFIX.map(f=>`<details class="faq"><summary>${f[0]}</summary><div class="cols" style="margin-top:8px"><div><div class="eyebrow">Why</div><p class="small">${f[1]}</p></div><div><div class="eyebrow">Fix</div><p class="small">${f[2]}</p></div></div></details>`).join('')}</div></section>
+
+  <section class="section"><header><h2>Key terms</h2><p class="muted">Click to flip.</p></header>
+  <div class="grid g4">${MKTERMS.map((t,i)=>`<button type="button" class="flip" data-flip="m${i}"><span class="fr"><b>${t[0]}</b><span class="small muted">tap to reveal</span></span><span class="bk small">${t[1]}</span></button>`).join('')}</div></section>
+
+  <section class="section"><header><h2>Game: pick the right offer</h2><p class="muted">Six deals. Choose the offer type.</p></header>
+  <div class="card" id="mkgBox" style="max-width:760px"></div></section>
+
+  <p class="small muted">Based on the AWS Marketplace seller guide and private offer FAQ (2026). Fees, limits and eligibility rules change; check the seller guide before quoting a customer.</p>
+`;
+function initMk(){ showMkRole(mkRole); showMkType(mkType); renderMkQ(); calcMkFee(); calcMkSched(); calcMkCommit(); mkgI=0; mkgScore=0; renderMkg(); }
+
+/* ================= CLOUD GTM PLAYBOOK ================= */
+const GTMLAYERS = [
+  ['Market','Who exactly buys: industry, size, region, the role that signs, and the trigger that makes them buy now.',['Write the ideal customer profile (ICP) in one paragraph','List 50 named target accounts']],
+  ['Message','Why you, why now, in the customer’s words; plus why it’s good for AWS (consumption, migration, AI).',['One-liner, 3 proof points, 1 customer story','A version for AWS sellers']],
+  ['Offer & price','What exactly they buy: packaged services or software, price, term, and how it’s listed on Marketplace.',['Fixed-scope “starter” offers sell faster','Price for private offers (annual, multi-year)']],
+  ['Motions','How deals reach you: direct sales, co-sell with AWS, Marketplace, channel partners, events, product-led.',['Pick 2 primary motions, not 7','Assign an owner to each']],
+  ['Sales process','Stages, qualification, deal desk, ACE updates, private offer creation.',['Same stages in CRM and ACE','Deal desk rules for discounts']],
+  ['Deliver & expand','Delivery, value proof (BVR), renewals and expansion.',['Every launch becomes a case study','Renewals start 90 days early']],
+  ['Measure','Pipeline sourced/influenced, win rate, cycle time, Marketplace revenue, AWS-referred deals.',['A one-page weekly GTM dashboard']]
+];
+let gtmLayer=0;
+function gtmStackSVG(){ const W=760, h=44, H=GTMLAYERS.length*(h+8)+10;
+  let g=''; GTMLAYERS.forEach((l,i)=>{ const y=5+i*(h+8), w=W-60-i*40, x=(W-w)/2, on=i===gtmLayer;
+    g+=`<g data-gtml="${i}" role="button" tabindex="0" aria-label="${l[0]}" style="cursor:pointer"><rect class="gx" style="animation-delay:${i*70}ms" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${on?'var(--accent)':'color-mix(in srgb,var(--accent) '+(10+i*4)+'%,var(--surface))'}" stroke="var(--accent)" stroke-width="1.5"/><text x="${W/2}" y="${y+27}" text-anchor="middle" style="fill:${on?'var(--accent-ink)':'var(--ink)'};font-weight:700;font-size:14px">${i+1}. ${l[0]}</text></g>`; });
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:520px" role="img" aria-label="GTM stack from market down to measurement">${g}</svg></div>`; }
+function showGtmLayer(i){ gtmLayer=i; const l=GTMLAYERS[i]; $('#gtmStack').innerHTML=gtmStackSVG(); $('#gtmLayerD').innerHTML=`<h3>${l[0]}</h3><p>${l[1]}</p><ul class="clean small">${l[2].map(x=>`<li>${x}</li>`).join('')}</ul>`; }
+
+/* Motion bubble map */
+const GMOT = [
+  {n:'Direct sales', s:1.6, d:4.1, e:4, c:'var(--muted)', when:'Large, complex deals where you own the relationship.', need:['Account executives, solution architects','Clear ICP and pipeline targets'], kpi:['Win rate','Cycle time'], you:'Keep CRM and ACE in sync; quotes and invoices.'},
+  {n:'Co-sell with AWS', s:2.8, d:4.7, e:3, c:'var(--accent)', when:'Customers already spending on AWS; deals that grow AWS usage.', need:['ACE opportunities with strong detail','AWS seller enablement kit','Validated offering (e.g. technical review)'], kpi:['AWS-referred opportunities','Co-sell win rate'], you:'Daily invitations, weekly ACE hygiene, funding requests.'},
+  {n:'Marketplace private offers', s:4.1, d:3.7, e:2, c:'var(--signal)', when:'Buyers with AWS commitments or slow procurement.', need:['Live listing','Offer process and deal desk','Finance reconciliation'], kpi:['Offers extended → accepted','Time to accept'], you:'Build offers, track acceptance, reconcile disbursements.'},
+  {n:'Channel partners (CPPO)', s:3.2, d:2.7, e:2.5, c:'var(--good)', when:'Reaching customers a reseller or SI already owns.', need:['Selling authorizations','Partner margin model','Partner enablement'], kpi:['Partner-sourced pipeline'], you:'Track authorizations and partner-sourced deals.'},
+  {n:'Self-serve / product-led', s:4.6, d:1.2, e:1.5, c:'var(--violet)', when:'Simple products with free trial or usage pricing.', need:['Public listing with trial','Great listing page and video'], kpi:['Trials → paid','Listing conversion'], you:'Listing content, demo video, review requests.'},
+  {n:'Events & marketing-led', s:1.7, d:1.9, e:3.5, c:'var(--bad)', when:'Building awareness in a new segment or region.', need:['MDF-funded events and campaigns','Follow-up process'], kpi:['Marketing-sourced pipeline','Cost per opportunity'], you:'Event logistics, MDF claims, content.'}
+];
+let gmotSel=1;
+function gmotSVG(){ const W=760,H=380, px=v=>70+(v-1)*((W-120)/4), py=v=>H-50-(v-1)*((H-100)/4);
+  let g=`<line x1="70" y1="${H-50}" x2="${W-30}" y2="${H-50}" stroke="var(--line)"/><line x1="70" y1="30" x2="70" y2="${H-50}" stroke="var(--line)"/><text x="${W-30}" y="${H-24}" text-anchor="end" style="fill:var(--muted);font-size:11px;font-family:var(--mono)">FASTER TO REVENUE →</text><text x="20" y="40" style="fill:var(--muted);font-size:11px;font-family:var(--mono)" transform="rotate(-90 20 40)" text-anchor="end">BIGGER DEALS →</text>`;
+  GMOT.forEach((m,i)=>{ const x=px(m.s), y=py(m.d), r=14+m.e*7, on=i===gmotSel;
+    g+=`<g data-gmot="${i}" role="button" tabindex="0" aria-label="${m.n}" style="cursor:pointer"><circle class="gc" style="animation-delay:${i*90}ms" cx="${x}" cy="${y}" r="${r}" fill="${m.c}" fill-opacity="${on?.55:.25}" stroke="${m.c}" stroke-width="${on?3:1.5}">${on&&!RM?`<animate attributeName="r" values="${r};${r+4};${r}" dur="1.8s" repeatCount="indefinite"/>`:''}</circle><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:12px">${m.n}</text></g>`; });
+  g+=`<text x="${W-30}" y="20" text-anchor="end" style="fill:var(--muted);font-size:10.5px">Bubble size = effort to run</text>`;
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:600px" role="img" aria-label="Bubble map of GTM motions by speed, deal size and effort">${g}</svg></div>`; }
+function showGmot(i){ gmotSel=i; const m=GMOT[i]; $('#gmotSvg').innerHTML=gmotSVG(); $('#gmotD').innerHTML=`<h3 style="color:${m.c}">${m.n}</h3><p>${m.when}</p><div class="cols"><div><div class="eyebrow">You need</div><ul class="clean">${m.need.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="eyebrow">Measure</div><ul class="clean">${m.kpi.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="eyebrow">Your part</div><p class="small">${m.you}</p></div></div>`; }
+
+/* Flywheel */
+const GFLY = [
+  {t:'Build on AWS', d:'Product or service runs on AWS and uses services AWS sellers care about.', do:['Architecture uses AWS services end to end'], check:['Could pass an AWS technical review?'], tools:['Well-Architected, Foundational Technical Review']},
+  {t:'Validate', d:'Earn AWS proof points: technical review, Specializations, “Deployed on AWS” eligibility.', do:['Track requirements and evidence'], check:['Badges shown on listing and website'], tools:['Partner Central programs']},
+  {t:'List', d:'Publish on Marketplace with a high-quality listing and private offer process.', do:['Run the listing quality check'], check:['Test purchase done'], tools:['Marketplace']},
+  {t:'Co-sell', d:'Share opportunities in ACE and enable AWS sellers so they bring you in.', do:['Seller one-pager and 20-min briefing'], check:['AWS referrals accepted within 5 business days'], tools:['ACE, Partner Central']},
+  {t:'Transact', d:'Close through private offers so it counts toward the buyer’s commitment and is visible to AWS.', do:['Link offers to ACE opportunities'], check:['Offer accepted, agreement logged'], tools:['Private offers']},
+  {t:'Prove value', d:'Deliver, measure outcomes, and turn them into case studies and references.', do:['BVR pit stops; case-study video'], check:['Customer approved the story'], tools:['BVR, video team']},
+  {t:'Expand & repeat', d:'Proof and AWS trust bring more referrals, bigger offers and renewals.', do:['Renewal and expansion plan per account'], check:['Net revenue retention tracked'], tools:['CRM, QBRs']}
+];
+
+/* Funnel calculator */
+function calcGFun(){ const box=$('#gfunOut'); if(!box) return; const tgt=+$('#gfT').value||0, deal=+$('#gfD').value||1, win=Math.max(1,+$('#gfW').value||1)/100, qual=Math.max(1,+$('#gfQ').value||1)/100, meet=Math.max(1,+$('#gfM').value||1)/100;
+  const wins=Math.ceil(tgt/deal), opps=Math.ceil(wins/win), quals=Math.ceil(opps/qual), leads=Math.ceil(quals/meet), pipe=opps*deal;
+  const rows=[['Leads / conversations',leads,'var(--muted)'],['Qualified meetings',quals,'var(--violet)'],['Opportunities (in ACE)',opps,'var(--accent)'],['Won deals (private offers)',wins,'var(--signal)']], max=leads||1, W=640, rh=46;
+  const g=rows.map((r,i)=>{ const w=Math.max(60,(r[1]/max)*(W-40)), x=(W-w)/2; return `<rect class="gx" style="animation-delay:${i*120}ms" x="${x}" y="${i*rh+4}" width="${w}" height="${rh-8}" rx="8" fill="${r[2]}" fill-opacity=".85"/><text x="${W/2}" y="${i*rh+28}" text-anchor="middle" style="fill:var(--surface);font-weight:800;font-size:13px">${r[1].toLocaleString()} · ${r[0]}</text>`; }).join('');
+  box.innerHTML=`<div class="pipe"><svg viewBox="0 0 ${W} ${rows.length*rh+8}" style="min-width:420px" role="img" aria-label="GTM funnel">${g}</svg></div><div class="kv"><dt>Pipeline needed</dt><dd class="mono">${money(pipe)}</dd><dt>Pipeline coverage</dt><dd class="mono">${tgt?(pipe/tgt).toFixed(1):0}× target</dd><dt>Opportunities per month (12-month plan)</dt><dd class="mono">${Math.ceil(opps/12)}</dd></div>`; }
+
+/* Positioning builder */
+function calcGPos(){ const box=$('#gposOut'); if(!box) return; const v=id=>esc(($('#'+id)?.value||'').trim());
+  const txt=`For ${v('gpW')||'[who]'} who ${v('gpP')||'[struggle with problem]'}, ${v('gpN')||'[our offer]'} ${v('gpO')||'[delivers outcome]'} on AWS using ${v('gpS')||'[AWS services]'}. Unlike ${v('gpA')||'[alternative]'}, we ${v('gpD')||'[differentiator]'}. Proof: ${v('gpR')||'[customer result]'}.`;
+  const seller=`AWS seller pitch: “If your customer ${v('gpP')||'[problem]'}, bring us in. We ${v('gpO')||'[outcome]'} and it drives ${v('gpS')||'[AWS services]'} consumption. Buyable as a Marketplace private offer.”`;
+  box.innerHTML=`<div class="eyebrow">Positioning statement</div><p id="gposTxt">${txt}</p><div class="eyebrow">For AWS sellers</div><p class="small" id="gposSell">${seller}</p><button class="btn" type="button" id="gposCopy">Copy both</button>`; }
+
+/* GTM calendar */
+const GCAL = [
+  ['Jan','AWS kickoff and annual planning. Partners share plans with their PDM.',3],
+  ['Feb','Joint business plans; request MDF early for the year.',3],
+  ['Mar','Quarter end (AWS fiscal = calendar year). Private offers rush.',4],
+  ['Apr','AWS Summits season begins in many cities.',3],
+  ['May','Summits continue; mid-year campaigns.',3],
+  ['Jun','Quarter end; security-focused event season (re:Inforce).',4],
+  ['Jul','Planning for H2; summer slowdown in some regions.',2],
+  ['Aug','Build re:Invent content and meetings.',2],
+  ['Sep','Quarter end; budget planning starts at customers.',4],
+  ['Oct','Pre-re:Invent pipeline push; renewals for year end.',4],
+  ['Nov','re:Invent (late Nov / early Dec): launches, meetings, announcements.',5],
+  ['Dec','Year end: commitment and budget deadlines drive Marketplace deals.',5]
+];
+let gcalSel=10;
+function renderGCal(){ const box=$('#gcal'); if(!box) return; box.innerHTML=GCAL.map((m,i)=>`<button type="button" class="gcm" data-gcal="${i}" aria-pressed="${i===gcalSel}" style="--h:${m[2]*18}%"><span class="gbar"></span><b>${m[0]}</b></button>`).join(''); $('#gcalD').innerHTML=`<h3>${GCAL[gcalSel][0]}</h3><p>${GCAL[gcalSel][1]}</p><p class="small muted">Bar height = typical deal and event intensity (illustrative).</p>`; }
+
+/* GTM launch checklist */
+const GLAUNCH = ['ICP and 50 target accounts written down','Positioning statement and AWS seller pitch approved','Packaged offers with prices (and Marketplace listing)','Two primary motions chosen with owners','ACE process: invitations daily, updates weekly','Private offer process and deal desk rules','AWS seller enablement kit (one-pager, deck, case study, video)','Funding plan: MDF for campaigns, POC/MAP for deals','GTM dashboard with weekly review','Quarterly review with your Partner Development Manager'];
+function renderGLaunch(){ const box=$('#glBox'); if(!box) return; const st=store.get('glaunch',{}), n=GLAUNCH.filter((_,i)=>st[i]).length;
+  box.innerHTML=`<div style="display:flex;gap:12px;align-items:center">${ring(n/GLAUNCH.length,64,7)}<div><b>${n} / ${GLAUNCH.length}</b><br><span class="small muted">GTM foundations in place</span></div></div>${GLAUNCH.map((x,i)=>`<label class="check"><input type="checkbox" data-gl="${i}" ${st[i]?'checked':''}> <span>${x}</span></label>`).join('')}`; }
+
+/* GTM KPIs */
+const GKPI = [['Sourced pipeline','Value of new opportunities created by a motion','Weekly'],['Influenced pipeline','Opportunities a motion touched (AWS, marketing, partner)','Monthly'],['Win rate','Won ÷ (won + lost)','Monthly'],['Sales cycle','Days from opportunity to close','Monthly'],['Offer acceptance rate','Private offers accepted ÷ extended','Monthly'],['Time to accept','Days from offer extended to accepted','Per offer'],['AWS-referred deals','Referrals received, accepted, won','Monthly'],['Marketplace revenue share','Marketplace revenue ÷ total revenue','Quarterly'],['Net revenue retention','Revenue from last year’s customers now ÷ then','Quarterly'],['Cost per opportunity','Campaign spend (incl. MDF) ÷ opportunities created','Per campaign']];
+
+/* Game */
+const GGAME = [
+  ['A global bank with a big AWS commitment wants your security software; procurement takes 6 months for new vendors.',2],
+  ['A 10-person startup wants to try your tool today with a credit card-like experience.',4],
+  ['An AWS seller has a customer migrating 300 servers and asks who can help.',1],
+  ['A regional reseller already manages 40 mid-size customers you’ve never reached.',3],
+  ['You’re entering healthcare and nobody knows your name there yet.',5],
+  ['A strategic, multi-million deal needs custom terms and executive relationships.',0]
+];
+let ggI=0, ggScore=0, ggDone=false;
+function renderGg(){ const box=$('#ggBox'); if(!box) return;
+  if(ggI>=GGAME.length){ box.innerHTML=`<span class="eyebrow">Result</span><div class="out">${ggScore} / ${GGAME.length}</div><p>${ggScore>=5?'GTM strategist: right motion, every time.':ggScore>=3?'Good. Revisit the motion map.':'Explore the motion bubbles above and try again.'}</p><div><button class="btn" type="button" id="ggRestart">Play again</button></div>`; return; }
+  const q=GGAME[ggI]; ggDone=false;
+  box.innerHTML=`<div style="display:flex;justify-content:space-between"><span class="eyebrow">Scenario ${ggI+1} of ${GGAME.length}</span><span class="eyebrow">Score ${ggScore}</span></div><div class="bar"><i style="width:${ggI/GGAME.length*100}%"></i></div><p style="margin:0"><b>${q[0]}</b></p><div class="chips">${GMOT.map((m,i)=>`<button class="chip" type="button" data-gg="${i}">${m.n}</button>`).join('')}</div><div id="ggFb"></div>`; }
+
+V.cloudgtm = () => `
+  <header class="section"><span class="eyebrow">Chapter 00 · GTM</span><h1>Cloud GTM playbook</h1>
+  <p class="lede">Go-to-market (GTM) is the plan for how a product or service reaches customers and turns into revenue. In the cloud, that plan runs through the hyperscaler: building on AWS, listing on Marketplace, co-selling with AWS sellers and transacting through private offers. This chapter gives you the full picture and practical tools.</p></header>
+
+  <section class="section"><header><h2>The GTM stack</h2><p class="muted">Seven layers, from who you sell to down to how you measure it. Click a layer.</p></header>
+  <div class="grid g2"><div class="card" id="gtmStack"></div><div class="detail" id="gtmLayerD"></div></div></section>
+
+  <section class="section"><header><h2>The cloud GTM flywheel</h2><p class="muted">Each turn makes the next one easier: proof brings AWS trust, trust brings referrals. Click a stage.</p></header>
+  <div class="grid g2"><div class="card">${orbitSVG('gfly', GFLY.map(s=>s.t), ['Cloud GTM','flywheel'])}</div><div>${flow('gfly', FLOWS.gfly = GFLY, {label:'Stage'})}</div></div></section>
+
+  <section class="section"><header><h2>Motion map</h2><p class="muted">Six ways deals reach you, by speed, deal size and effort. Click a bubble.</p></header>
+  <div class="card" id="gmotSvg"></div><div class="detail" id="gmotD"></div>
+  <p class="small muted">For the five partner motions and how they compare across AWS, Microsoft and Google, see <a href="#hypergtm">Hyperscaler partner GTM</a>.</p></section>
+
+  <section class="section"><header><h2>Positioning builder</h2><p class="muted">Fill in the blanks; get a positioning statement and an AWS seller pitch to copy.</p></header>
+  <div class="grid g2"><div class="card">${[['gpW','Who (customer)','mid-size retailers in Europe'],['gpP','Their problem','lose sales when their website slows at peak'],['gpN','Your offer','our 6-week Retail Scale Sprint'],['gpO','Outcome','keeps checkout fast at 10× traffic'],['gpS','AWS services','CloudFront, Aurora and ElastiCache'],['gpA','Alternative','buying bigger servers'],['gpD','Differentiator','load-test on a copy of real peak traffic first'],['gpR','Proof','a fashion brand had zero downtime on Black Friday']].map(f=>`<label class="field">${f[1]}<input type="text" id="${f[0]}" data-gpos="1" placeholder="${f[2]}" value="${f[2]}"></label>`).join('')}</div><div class="card tint" id="gposOut"></div></div></section>
+
+  <section class="section"><header><h2>Funnel calculator: how much pipeline do we need?</h2></header>
+  <div class="grid g2"><div class="card">${[['gfT','Revenue target this year $',1200000,50000],['gfD','Average deal size $',60000,5000],['gfW','Win rate %',30,1],['gfQ','Meeting → opportunity %',40,1],['gfM','Lead → meeting %',20,1]].map(f=>`<label class="field">${f[1]}<input type="number" id="${f[0]}" data-gfun="1" value="${f[2]}" min="0" step="${f[3]}"></label>`).join('')}</div><div class="card" id="gfunOut"></div></div></section>
+
+  <section class="section"><header><h2>The GTM year</h2><p class="muted">AWS’s fiscal year is the calendar year. Quarter ends and re:Invent shape when deals and events happen. Click a month.</p></header>
+  <div class="gcal" id="gcal"></div><div class="detail" id="gcalD"></div></section>
+
+  <section class="section"><header><h2>Enable AWS sellers</h2><p class="muted">AWS sellers meet hundreds of partners. Make it easy to remember you.</p></header>
+  <div class="grid g3">
+    <div class="card"><span class="tag a" style="justify-self:start">One-pager</span><p class="small">Problem, outcome, AWS services used, ideal customer, one result. Readable in 60 seconds.</p></div>
+    <div class="card"><span class="tag a" style="justify-self:start">“When to call us”</span><p class="small">Three trigger phrases a seller might hear from a customer, and what you do next.</p></div>
+    <div class="card"><span class="tag a" style="justify-self:start">2-minute video</span><p class="small">A customer story or demo the seller can forward. Your video skills matter here.</p></div>
+    <div class="card"><span class="tag a" style="justify-self:start">Marketplace ready</span><p class="small">Show that it’s buyable by private offer and may count toward the customer’s commitment.</p></div>
+    <div class="card"><span class="tag a" style="justify-self:start">Funding angle</span><p class="small">Which program can lower the customer’s cost (POC, MAP, credits).</p></div>
+    <div class="card"><span class="tag a" style="justify-self:start">Follow-through</span><p class="small">Every referral answered fast, every ACE update on time. Reliability earns the next referral.</p></div>
+  </div></section>
+
+  <section class="section"><header><h2>GTM metrics that matter</h2></header>
+  <div class="tablewrap"><table><thead><tr><th>Metric</th><th>How it’s calculated</th><th>Review</th></tr></thead><tbody>${GKPI.map(k=>`<tr><td><b>${k[0]}</b></td><td class="small">${k[1]}</td><td><span class="tag">${k[2]}</span></td></tr>`).join('')}</tbody></table></div></section>
+
+  <section class="section"><header><h2>Other things that make or break cloud GTM</h2></header>
+  <div class="grid g3">
+    <div class="card"><h4>Pricing &amp; packaging</h4><p class="small">Name packages by outcome (“Migration Readiness Sprint”), fix the scope, and offer annual and multi-year private offer options.</p></div>
+    <div class="card"><h4>Legal</h4><p class="small">Use the Standard Contract for AWS Marketplace where possible; keep a pre-approved fallback for redlines.</p></div>
+    <div class="card"><h4>Security reviews</h4><p class="small">Keep a ready security pack (questionnaire answers, policies, certifications) so procurement doesn’t stall.</p></div>
+    <div class="card"><h4>Finance ops</h4><p class="small">One ID thread across CRM, ACE, offers and QuickBooks; no double invoicing on Marketplace deals.</p></div>
+    <div class="card"><h4>Partner marketing</h4><p class="small">Joint campaigns funded by MDF, AWS-branded co-marketing rules, case studies with AWS approval.</p></div>
+    <div class="card"><h4>Multi-cloud</h4><p class="small">The same motions exist on Microsoft and Google marketplaces; start with one cloud, then reuse the playbook.</p></div>
+  </div></section>
+
+  <section class="section"><header><h2>GTM foundations checklist</h2><p class="muted">Saved in this browser.</p></header>
+  <div class="card" id="glBox" style="max-width:720px"></div></section>
+
+  <section class="section"><header><h2>Game: pick the motion</h2></header>
+  <div class="card" id="ggBox" style="max-width:760px"></div></section>
+  <p class="small muted">Calendar intensity and motion positions are illustrative. Event dates change every year; check AWS events pages.</p>
+`;
+function initGtm(){ showGtmLayer(gtmLayer); showGmot(gmotSel); calcGPos(); calcGFun(); renderGCal(); renderGLaunch(); ggI=0; ggScore=0; renderGg(); }
+
+document.addEventListener('click', e=>{ const t=e.target; if(!t.closest) return;
+  const r=t.closest('[data-mkrole]'); if(r){ showMkRole(+r.dataset.mkrole); return; }
+  const ty=t.closest('[data-mktype]'); if(ty){ showMkType(+ty.dataset.mktype); return; }
+  const pk=t.closest('[data-mkpick]'); if(pk){ const p=MKPICK[+pk.dataset.mkpick]; document.querySelectorAll('[data-mkpick]').forEach(b=>b.classList.toggle('right', b===pk)); $('#mkPickD').innerHTML=`<span class="eyebrow">Use</span><h3>${p[1]}</h3><p>${p[2]}</p>`; return; }
+  const mg=t.closest('[data-mkg]'); if(mg && !mkgDone){ mkgDone=true; const q=MKGAME[mkgI], ok=+mg.dataset.mkg===q[1]; if(ok) mkgScore++;
+    document.querySelectorAll('[data-mkg]').forEach(b=>{ if(+b.dataset.mkg===q[1]) b.style.cssText='background:var(--accent-soft);border-color:var(--accent);color:var(--ink)'; else if(b===mg) b.style.cssText='background:var(--bad-soft);border-color:var(--bad)'; });
+    $('#mkgFb').innerHTML=`<p class="small">${ok?'<b style="color:var(--good)">Correct.</b>':'<b style="color:var(--bad)">Not quite.</b>'} ${MKPICK[q[1]][1]}: ${MKPICK[q[1]][2]}</p><button class="btn" type="button" id="mkgNext">${mkgI<MKGAME.length-1?'Next →':'See result'}</button>`; return; }
+  if(t.id==='mkgNext'){ mkgI++; renderMkg(); return; }
+  if(t.id==='mkgRestart'){ mkgI=0; mkgScore=0; renderMkg(); return; }
+  const gl=t.closest('[data-gtml]'); if(gl){ showGtmLayer(+gl.dataset.gtml); return; }
+  const gm=t.closest('[data-gmot]'); if(gm){ showGmot(+gm.dataset.gmot); return; }
+  const gc=t.closest('[data-gcal]'); if(gc){ gcalSel=+gc.dataset.gcal; renderGCal(); return; }
+  if(t.id==='gposCopy'){ const txt=$('#gposTxt').textContent+'\n\n'+$('#gposSell').textContent; try{ navigator.clipboard.writeText(txt).then(()=>{ t.textContent='Copied'; setTimeout(()=>t.textContent='Copy both',1500); }, ()=>getSelection().selectAllChildren($('#gposOut'))); }catch(err){ getSelection().selectAllChildren($('#gposOut')); } return; }
+  const gg=t.closest('[data-gg]'); if(gg && !ggDone){ ggDone=true; const q=GGAME[ggI], ok=+gg.dataset.gg===q[1]; if(ok) ggScore++;
+    document.querySelectorAll('[data-gg]').forEach(b=>{ if(+b.dataset.gg===q[1]) b.style.cssText='background:var(--accent-soft);border-color:var(--accent);color:var(--ink)'; else if(b===gg) b.style.cssText='background:var(--bad-soft);border-color:var(--bad)'; });
+    $('#ggFb').innerHTML=`<p class="small">${ok?'<b style="color:var(--good)">Right motion.</b>':'<b style="color:var(--bad)">Better fit:</b>'} ${GMOT[q[1]].n}: ${GMOT[q[1]].when}</p><button class="btn" type="button" id="ggNext">${ggI<GGAME.length-1?'Next →':'See result'}</button>`; return; }
+  if(t.id==='ggNext'){ ggI++; renderGg(); return; }
+  if(t.id==='ggRestart'){ ggI=0; ggScore=0; renderGg(); return; }
+});
+document.addEventListener('input', e=>{ const t=e.target; if(!t.dataset) return;
+  if(t.dataset.mkfee) calcMkFee(); else if(t.dataset.mksch) calcMkSched(); else if(t.dataset.mkcom) calcMkCommit(); else if(t.dataset.gpos) calcGPos(); else if(t.dataset.gfun) calcGFun(); });
+document.addEventListener('change', e=>{ const t=e.target; if(!t.dataset) return;
+  if(t.dataset.mkq) renderMkQ(); else if(t.dataset.mkfee) calcMkFee(); else if(t.dataset.mksch) calcMkSched(); else if(t.dataset.mkcom) calcMkCommit();
+  else if(t.dataset.gl!=null){ const d=store.get('glaunch',{}); if(t.checked) d[t.dataset.gl]=1; else delete d[t.dataset.gl]; store.set('glaunch',d); renderGLaunch(); } });
+
 /* ================= ROUTER & EVENTS ================= */
 function route(){
   let id = (location.hash||'').slice(1);
@@ -6238,6 +6678,8 @@ function route(){
   if(id==='value') renderVal();
   if(id==='incidents') initIncidents();
   if(id==='pcentral') initPc();
+  if(id==='marketplace') initMk();
+  if(id==='cloudgtm') initGtm();
   if(id==='whouses'){ showPipeSel(pipeSel); renderCos(); gameI=0; gameScore=0; renderGame(); }
   if(id==='cloudfin') calcMF();
   if(id==='hypergtm'){ showMat(matSel); renderLS(); showMot(motSel); showPsvc(psvcSel); showGcase(gcase); renderSelf(); calcPSQ(); }
@@ -6433,7 +6875,7 @@ document.addEventListener('input', e => {
   if(e.target.dataset.kf) kpiField(e.target, false);
 });
 document.addEventListener('change', e => { if(e.target.dataset.kf) kpiField(e.target, true); if(e.target.dataset.vf){ const l=valLoad(); delete l[+e.target.dataset.vi].ex; store.set('value', l); renderVal(); } });
-document.addEventListener('keydown', e => { const sv = e.target.closest && e.target.closest('svg [data-pipe], svg [data-portal], svg [data-rr], svg [data-otree], svg [data-seq], svg [data-biz], svg [data-req], svg [data-dayb], svg [data-mot], svg [data-co], svg [data-inc], svg [data-pcm], svg [data-pcrev], svg [data-frs]'); if(sv && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); sv.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
+document.addEventListener('keydown', e => { const sv = e.target.closest && e.target.closest('svg [data-pipe], svg [data-portal], svg [data-rr], svg [data-otree], svg [data-seq], svg [data-biz], svg [data-req], svg [data-dayb], svg [data-mot], svg [data-co], svg [data-inc], svg [data-pcm], svg [data-pcrev], svg [data-frs], svg [data-mkrole], svg [data-gtml], svg [data-gmot]'); if(sv && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); sv.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
   const a = e.target.closest && e.target.closest('[data-ai]'); if(a && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); showAI(+a.dataset.ai); } });
 function kpiField(el, rerender){ const l = kpiLoad(), i = +el.dataset.ki; if(!l[i]) return; l[i][el.dataset.kf] = el.value; delete l[i].ex; kpiSave(l);
   if(rerender || el.dataset.kf!=='n'){ const row = el.closest('.kpirow'), s = kpiStatus(l[i]); row.querySelector('.pill').textContent = s[0]; row.querySelector('.pill').style.color = s[1]; const bar = row.querySelector('.kbar i'); bar.style.width = (s[2]/1.2*100)+'%'; bar.style.background = s[1]; const tg = row.querySelector('.tag'); if(tg) tg.remove(); } }
