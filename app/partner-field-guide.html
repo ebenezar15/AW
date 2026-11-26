@@ -407,6 +407,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .code .ln:hover{background:var(--sunk)}
 .code .ln.on{background:var(--signal-soft);border-left-color:var(--signal)}
 /* storefront race, ecosystem */
+.flip.tall{min-height:220px}
+@media (max-width:600px){.flip.tall{min-height:150px}}
+.flip.tall .fr,.flip.tall .bk{align-content:start}
 .stackbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--sunk);margin:6px 0 10px}
 .stackbar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
@@ -522,6 +525,7 @@ const CHAPTERS = [
   {id:'lifecycle', t:'Service lifecycle', g:'Partner business'},
   {id:'migration', t:'Cloud migration', g:'Partner business'},
   {id:'partner', t:'Partner Network', g:'Partner business'},
+  {id:'tiers', t:'Tiers, Specializations & distributors', g:'Partner business'},
   {id:'portals', t:'Portals & programs', g:'Partner business'},
   {id:'pcentral', t:'Partner Central hands-on', g:'Partner business'},
   {id:'people', t:'Who\u2019s who & RACI', g:'Partner business'},
@@ -693,9 +697,9 @@ const WA = [
 
 const TIERS = [
   {t:'Registered', d:'Entry point. Sign up in Partner Central, accept terms, complete the partner profile. Access to training, Partner Central tools, and some programs.', need:['Complete the partner profile','Accept APN terms','Designate an alliance lead'], get:['Partner Central access','Training & accreditations','Ability to list in AWS Marketplace']},
-  {t:'Select', d:'First validated tier. Shows you have trained people and real customer work on AWS.', need:['A set number of trained/accredited and certified staff','Launched customer opportunities in ACE','Customer references'], get:['Eligibility for more funding programs','Co-sell support begins to scale','Listing in AWS Partner Solutions Finder']},
-  {t:'Advanced', d:'Proven depth. More certifications, more launched opportunities, stronger references.', need:['Higher certification counts','More launched opportunities & references','Annual program fee may apply'], get:['Larger funding eligibility','Partner badge for marketing','Priority in programs like MAP']},
-  {t:'Premier', d:'Top tier for a small number of strategic partners with large AWS practices.', need:['Highest certification and launch volumes','Executive alignment and business plan with AWS','Multiple Specializations / competencies'], get:['Dedicated AWS resources','Highest visibility at events','Strategic planning with AWS leaders']}
+  {t:'Select', d:'First validated tier. Shows you have trained people and real customer work on AWS.', need:['4 accredited people, 2 Foundational and 2 technical certified','3 launched opportunities (≥ $1,500 total monthly AWS revenue)','See the Tiers chapter for details'], get:['Eligibility for more funding programs','Co-sell support begins to scale','Listing in AWS Partner Solutions Finder']},
+  {t:'Advanced', d:'Proven depth. More certifications, more launched opportunities, stronger references.', need:['6 technical certified (3 Professional/Specialty), 8 accredited','20 launched opportunities (≥ $10,000 total monthly AWS revenue)','Partner business plan'], get:['Larger funding eligibility','Partner badge for marketing','Priority in programs like MAP']},
+  {t:'Premier', d:'Top tier for a small number of strategic partners with large AWS practices.', need:['25 technical certified (10 Professional/Specialty)','50 launched opportunities (≥ $50,000 total monthly AWS revenue)','3 Specializations incl. MSP, DevOps or CloudOps; held 6+ months'], get:['Dedicated AWS resources','Highest visibility at events','Strategic planning with AWS leaders']}
 ];
 
 const PATHS = [
@@ -1002,6 +1006,14 @@ const RACI = [
 ];
 
 const GLOSSARY = [
+  ['Services Path tiers','Registered, Select, Advanced and Premier: levels based on certified people, launched opportunities and Specializations.'],
+  ['Launched opportunity','An ACE opportunity marked Launched with the customer’s AWS account ID: counts toward tiers.'],
+  ['AWS Specialization','Validated proof of expertise: Competency, Service Delivery, Service Ready or MSP.'],
+  ['Foundational Technical Review (FTR)','AWS review of a software partner’s product against best practices; a prerequisite for many software programs.'],
+  ['Solution Provider Program','Lets partners resell AWS directly and provide first-line support for those accounts.'],
+  ['AWS Distribution Program','Invite-only program for distributors who recruit, enable and bill AWS resellers.'],
+  ['Two-tier distribution','AWS → distributor → reseller → customer.'],
+  ['Billing Transfer','AWS feature (Nov 2025) letting a channel partner pay a customer’s AWS bill while the customer keeps control of its AWS Organization.'],
   ['Listing fee','What AWS Marketplace keeps from each sale: 3% for SaaS public offers, 20% for AMI/container/ML, private offers 3%/2%/1.5% by size, 1.5% on renewals.'],
   ['CPPO','Channel Partner Private Offer: a reseller sells an ISV’s Marketplace product at its own price under a selling authorization.'],
   ['Selling authorization','An ISV’s permission for a channel partner to resell its Marketplace product at a wholesale price.'],
@@ -1270,6 +1282,9 @@ const GLOSSARY = [
 ];
 
 const QUIZ = [
+  ['Can a company host on AWS without any partner?',['No, partners are required','Yes, anyone can open an AWS account and buy directly','Only startups','Only through Marketplace'],1,'Partners are optional; they add skills, accountability and convenient billing.'],
+  ['What does a distributor mainly do in the AWS ecosystem?',['Builds data centers','Recruits, enables and bills many resellers on AWS’s behalf','Writes AWS software','Approves certifications'],1,'Distributors give AWS reach to thousands of small resellers.'],
+  ['Which shows a partner is proven at a specific type of work?',['Its tier only','An AWS Specialization such as a Competency or Service Delivery','Its logo','Its office size'],1,'Tiers show scale; Specializations show validated expertise.'],
   ['A customer accepted your $500,000 SaaS private offer (new, not a renewal). What is the listing fee?',['20%','3%','1.5%','0%'],1,'Private offers under $1M: 3%. $1M–$10M: 2%. $10M+: 1.5%. Renewals: 1.5%.'],
   ['A buyer accepted a Marketplace private offer. Should you also send them an invoice from QuickBooks?',['Yes, always','No: AWS invoices the buyer and pays you a disbursement net of fees','Only for SaaS','Only if they ask'],1,'Sending your own invoice would double-bill the customer.'],
   ['In a CPPO, who sets the final price the buyer pays?',['AWS','The channel partner, by marking up the ISV’s wholesale price','The buyer','Nobody'],1,'The ISV sets the wholesale price; the partner adds its markup.'],
@@ -4629,6 +4644,7 @@ const PRACTICE = {
   recognition:{t:['Add 3 entries to the work log this week','Mark the things you own and their health','Calculate one impact in money with the calculators'], ex:'Every Friday you log 2 wins in 2 minutes. At review time, the exported summary shows 26 wins with numbers.'},
   hypergtm:{t:['Count your co-sell submissions in the last 90 days (target: 3+)','Ask your alliance lead whether PRM attribution is live and validated','Score one live opportunity with the PSQL scorer before it goes into ACE'], ex:'A software partner had a live listing and zero pipeline for six months. After briefing two PDMs, submitting four qualified co-sell opportunities and running two field enablement sessions, the first AWS seller introduction arrived in week seven.'},
   cloudfin:{t:['Read the AWS segment in Amazon’s latest quarterly results (revenue, operating income, backlog)','Run the money-flow calculator with a real (anonymized) customer’s numbers','Explain to a colleague why AWS funds partner projects'], ex:'A sales colleague asks why AWS gave $60K of migration funding. You show the money-flow calculator: $600K/year of new usage for several years makes the funding a small investment for AWS.'},
+  tiers:{t:['Find your company’s tier and Specializations in Partner Central and write down the gap to the next tier','Fill in the tier readiness tracker with your real numbers','Ask your manager whether you buy AWS directly, resell it yourselves, or work through a distributor'], ex:'Leadership asks “how far are we from Advanced?” You pull the numbers: 4 of 6 technical certifications, 12 of 20 launched opportunities. You propose two certification vouchers and a plan to mark 8 delivered projects as Launched in ACE with account IDs: a clear 90-day path.'},
   marketplace:{t:['Open your company’s Marketplace listing and run the listing quality check in this chapter','Pull last month’s disbursement report and match every deposit to an offer, line by line','Write a one-page “how to accept our private offer” guide for buyers'], ex:'A $120,000 private offer is accepted. You don’t invoice the customer (AWS does). On the 9th of next month $116,400 lands: the 3% listing fee explains the gap. You match it to the offer ID and book the fee.'},
   cloudgtm:{t:['Fill in the positioning builder for your company’s top offer and share it with sales','Use the funnel calculator with this year’s revenue target','Ask your manager which two GTM motions matter most this quarter'], ex:'Your team wants $1.2M from co-sell this year. With $60k deals and a 30% win rate you need 67 opportunities in ACE, about 6 a month. That turns a vague goal into a weekly pipeline number.'},
   pcentral:{t:['Log in to Partner Central and find the invitations list: is anything older than 3 business days?','Export your open opportunities and mark every one with no update in 30 days','Open the funding dashboard and list each fund request’s stage, expiry date and next action'], ex:'Monday 9 a.m.: you find two AWS referrals expiring tomorrow, one opportunity on Action Required since last week, and an MDF claim 5 days from expiry. Fifteen minutes in Partner Central saves two deals and a few thousand dollars.'},
@@ -6648,6 +6664,245 @@ document.addEventListener('change', e=>{ const t=e.target; if(!t.dataset) return
   if(t.dataset.mkq) renderMkQ(); else if(t.dataset.mkfee) calcMkFee(); else if(t.dataset.mksch) calcMkSched(); else if(t.dataset.mkcom) calcMkCommit();
   else if(t.dataset.gl!=null){ const d=store.get('glaunch',{}); if(t.checked) d[t.dataset.gl]=1; else delete d[t.dataset.gl]; store.set('glaunch',d); renderGLaunch(); } });
 
+/* ================= TIERS, SPECIALIZATIONS, DISTRIBUTORS & WHY MIDDLEMEN ================= */
+const TRROUTES = [
+  {k:'diy', n:'Client goes direct, self-service', hops:[['Client','Opens an AWS account with a card in minutes','var(--signal)'],['AWS','Self-service console, docs, Basic support','var(--accent)']], add:'Fastest start, full control, nobody in between.', risk:'The client’s own team must design, secure, run and optimize everything. Mistakes (open buckets, runaway bills) are theirs.', fit:'Startups and tech teams with cloud skills; side projects; small websites.', s:[5,2,2,2,5]},
+  {k:'awsdir', n:'Client works with AWS directly (account team + ProServe)', hops:[['Client','Large enterprise with an AWS account team','var(--signal)'],['AWS account team','Account manager, solutions architects, TAM','var(--accent)'],['AWS Professional Services','AWS’s own consultants, limited capacity','var(--accent)']], add:'Deep AWS expertise, direct relationship, private pricing agreements.', risk:'AWS teams are sized for the biggest customers; ProServe often brings partners in for delivery anyway.', fit:'Very large enterprises and governments with big AWS commitments.', s:[3,5,4,4,3]},
+  {k:'partner', n:'Client hires a partner', hops:[['Client','Wants an outcome, not services','var(--signal)'],['Partner (consulting / MSP)','Designs, builds, migrates, runs; may bill AWS too','var(--violet)'],['AWS','Infrastructure, funding, co-sell, support backing','var(--accent)']], add:'One accountable team for the whole outcome, local presence, AWS funding that lowers cost.', risk:'Partner quality varies: check tier, Specializations and references.', fit:'Most mid-size and enterprise projects: migrations, data, AI, managed services.', s:[4,4,5,5,3]},
+  {k:'dist', n:'Client buys from a local reseller supplied by a distributor', hops:[['Client','Small business, school, clinic','var(--signal)'],['Reseller / local IT partner','Knows the client, sells and supports','var(--good)'],['Distributor','Billing, credit, tools, training for thousands of resellers','var(--bad)'],['AWS','Infrastructure, programs, incentives','var(--accent)']], add:'A trusted local provider, local invoice and currency, credit terms, bundled with other IT services.', risk:'More hops; make sure support responsibilities are clear in the contract.', fit:'Small and mid-size customers in many countries who already buy IT from a local provider.', s:[4,3,4,5,2]}
+];
+const TRDIM = ['Speed to start','Expertise on hand','Accountability for outcome','Billing & payment flexibility','Fewest hops'];
+let trRoute=2;
+function trRouteSVG(r){ const n=r.hops.length, W=760, H=150, x=i=>70+i*((W-140)/Math.max(1,n-1)), y=70, path=`M${x(0)} ${y} L${x(n-1)} ${y}`;
+  let g=`<path d="${path}" stroke="var(--sunk)" stroke-width="14" stroke-linecap="round"/><path class="pipe-flow" d="${path}" stroke="var(--accent)" stroke-width="3" stroke-dasharray="3 9"/>`;
+  if(!RM) for(let p=0;p<2;p++) g+=`<circle r="7" fill="var(--signal)" opacity="0"><set attributeName="opacity" to="1" begin="${p*1.2}s"/><animateMotion dur="2.4s" begin="${p*1.2}s" repeatCount="indefinite" path="${path}"/></circle>`;
+  r.hops.forEach((h,i)=>{ const [a,b]=wrap2(h[0],16); g+=`<circle class="gc" style="animation-delay:${i*120}ms" cx="${x(i)}" cy="${y}" r="22" fill="var(--surface)" stroke="${h[2]}" stroke-width="3"/><text x="${x(i)}" y="${y+5}" text-anchor="middle" style="font-weight:800;fill:var(--ink);font-size:12px">${i+1}</text><text x="${x(i)}" y="${y+44}" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700">${a}</text><text x="${x(i)}" y="${y+59}" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700">${b}</text>`; });
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:540px" role="img" aria-label="Route with ${n} hops: ${r.hops.map(h=>h[0]).join(', ')}">${g}</svg></div>`; }
+function showTrRoute(i){ trRoute=i; const r=TRROUTES[i];
+  $('#trRouteD').innerHTML=`<h3>${r.n}</h3>${trRouteSVG(r)}<ol class="small" style="padding-left:20px;display:grid;gap:4px">${r.hops.map(h=>`<li><b style="color:${h[2]}">${h[0]}</b>: ${h[1]}</li>`).join('')}</ol>
+  <div class="grid g3"><div class="card tint"><h4>What it adds</h4><p class="small">${r.add}</p></div><div class="card warnc"><h4>Watch out</h4><p class="small">${r.risk}</p></div><div class="card"><h4>Best for</h4><p class="small">${r.fit}</p></div></div>
+  <div style="max-width:620px">${hbars(TRDIM.map((d,k)=>[d,r.s[k],['var(--signal)','var(--accent)','var(--violet)','var(--good)','var(--muted)'][k]]),{max:5,pl:230,label:'Illustrative scores out of 5',fmt:v=>v+' / 5'})}</div><p class="small muted">Scores are illustrative, to compare the routes, not measured data.</p>`;
+  document.querySelectorAll('[data-trroute]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.trroute===i)); }
+
+/* Bricks vs house */
+function trGapSVG(){ const W=860,H=280; let g='';
+  const cols=['var(--accent)','var(--signal)','var(--violet)','var(--good)'];
+  for(let r=0;r<5;r++) for(let c=0;c<5;c++){ const i=r*5+c; g+=`<rect class="gc" style="animation-delay:${i*30}ms" x="${40+c*40}" y="${50+r*38}" width="34" height="30" rx="5" fill="${cols[i%4]}" opacity=".75"/>`; }
+  g+=`<text x="140" y="36" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:14px">What AWS sells</text><text x="140" y="262" text-anchor="middle" style="fill:var(--muted);font-size:11px">200+ building blocks: compute, storage, AI…</text>`;
+  g+=`<path d="M640 140 L720 80 L800 140 V230 H640 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><rect x="705" y="180" width="30" height="50" fill="var(--accent)" opacity=".6"/><text x="720" y="36" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:14px">What the client needs</text><text x="720" y="262" text-anchor="middle" style="fill:var(--muted);font-size:11px">a working, secure, affordable outcome</text>`;
+  const br='M260 150 C 360 70, 520 70, 620 150';
+  g+=`<path d="${br}" fill="none" stroke="var(--violet)" stroke-width="10" stroke-linecap="round" opacity=".35"/><path class="draw" pathLength="1" d="${br}" fill="none" stroke="var(--violet)" stroke-width="4" style="animation-duration:2s"/>`;
+  ['design','build','migrate','secure','run','bill'].forEach((w,i)=>{ const t=(i+0.5)/6, x=260+t*360, y=150-Math.sin(t*Math.PI)*62; g+=`<text x="${x}" y="${y-14}" text-anchor="middle" style="fill:var(--violet);font-size:11px;font-weight:700;font-family:var(--mono)">${w}</text>`; });
+  g+=`<text x="440" y="190" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:15px">The gap partners fill</text><text x="440" y="210" text-anchor="middle" style="fill:var(--muted);font-size:11.5px">people, skills, accountability, local billing</text>`;
+  if(!RM) g+=`<rect width="14" height="12" rx="3" fill="var(--signal)"><animateMotion dur="3s" repeatCount="indefinite" path="${br}"/></rect>`;
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:640px" role="img" aria-label="AWS sells building blocks; clients need a finished outcome; partners bridge the gap">${g}</svg></div>`; }
+
+/* Ecosystem roles */
+const TRPEOPLE = {
+  AWS:{c:'var(--accent)', r:[
+    ['Account Manager (AM)','Owns the customer relationship and AWS revenue for a set of accounts.','Without them: nobody inside AWS knows the customer’s plans or brings partners in.'],
+    ['Solutions Architect (SA)','Designs architectures with customers before and during deals.','Without them: customers pick the wrong services and overspend.'],
+    ['Partner Development Manager (PDM)','Owns AWS’s relationship with a partner: plans, programs, funding, tier progress.','Without them: partners don’t know which programs to use or who to call.'],
+    ['Partner Solutions Architect (PSA)','Technical partner coach: validates Specializations, reviews architectures, approves POC funding.','Without them: no one checks that partners can really deliver.'],
+    ['Partner Sales Manager (PSM)','Connects partner opportunities with AWS sellers in the field (co-sell).','Without them: AWS sellers and partners chase the same deal separately.'],
+    ['Technical Account Manager (TAM)','Ongoing operational advisor for Enterprise Support customers.','Without them: big customers lack a technical guide inside AWS.'],
+    ['Marketplace & channel teams','Run listings, private offers, reseller and distributor programs.','Without them: no shared rules for how partners sell AWS.']]},
+  Distributor:{c:'var(--bad)', r:[
+    ['Partner recruitment & development','Finds and onboards resellers, explains AWS programs, builds their business plans.','Without them: thousands of small resellers would never get started with AWS.'],
+    ['Billing & credit','Buys AWS at scale, bills resellers in local currency, offers credit terms and consolidated invoices.','Without them: each small reseller would need its own billing setup with AWS.'],
+    ['Enablement & training','Runs bootcamps, certification help and sales training for resellers.','Without them: resellers lack the skills to pass tier requirements.'],
+    ['Tools & marketplace platform','Provides portals for provisioning, cost reports and reselling bundles.','Without them: resellers build their own billing tools.'],
+    ['Technical & pre-sales support','Helps resellers design and quote AWS solutions.','Without them: small partners can’t answer technical questions.']]},
+  Partner:{c:'var(--violet)', r:[
+    ['Alliance manager','Owns the AWS relationship: tier, Specializations, PDM meetings, joint plans.','Without them: the partnership drifts and benefits go unused.'],
+    ['Sales / account executive','Finds customers, shapes deals, works with AWS sellers.','Without them: no pipeline.'],
+    ['Solutions architect & engineers','Design and build the solution; hold the certifications tiers require.','Without them: nothing is delivered.'],
+    ['Delivery / project manager','Runs the project to time and budget; collects launch evidence.','Without them: projects slip and nobody proves results.'],
+    ['Managed services / NOC','Runs and monitors customer environments 24/7.','Without them: the client must run operations itself.'],
+    ['Ops: AdminOps, RevOps, SalesOps, finance (you)','ACE hygiene, funding claims, invoices, Marketplace reconciliation, content and evidence for tiers.','Without them: deals aren’t credited, funding is lost and tiers stall.']]},
+  Client:{c:'var(--signal)', r:[
+    ['Business sponsor','Owns the budget and the business outcome.','Without them: the project has no priority.'],
+    ['IT / cloud team','Owns their environment, approves changes, learns to run it.','Without them: no one owns it after go-live.'],
+    ['Procurement & legal','Choose suppliers, negotiate contracts, approve Marketplace purchases.','Without them: no purchase order.'],
+    ['Security & compliance','Approve architecture and vendors against policies and regulations.','Without them: risky designs go live.'],
+    ['Finance / FinOps','Track cloud spend and commitments.','Without them: bills surprise everyone.']]}
+};
+let trOrg='Partner';
+function renderTrPeople(){ const o=TRPEOPLE[trOrg]; $('#trPeople').innerHTML=o.r.map((r,i)=>`<div class="card" style="border-top:3px solid ${o.c};animation:rise .4s ${i*50}ms both"><h4>${r[0]}</h4><p class="small">${r[1]}</p><p class="small muted"><b>${r[2].split(':')[0]}:</b>${r[2].split(':').slice(1).join(':')}</p></div>`).join('');
+  document.querySelectorAll('[data-trorg]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.trorg===trOrg)); }
+
+/* Why process */
+const TRWHY = [
+  ['ACE opportunity registration','Stops AWS sellers and partners working against each other on the same deal, and routes AWS help to the right partner.','Two partners and an AWS seller pitch the same customer three different ways.'],
+  ['Partner tiers','A quick quality signal: customers can’t interview every partner.','A two-person shop with no AWS experience looks the same as a 500-engineer firm.'],
+  ['Specializations','Proof, checked by AWS architects, that a partner has done this exact work for real customers.','Customers bet a regulated workload on a partner that’s never done it.'],
+  ['Certifications','Shows individual skills, not just company claims.','Untrained engineers design production systems.'],
+  ['Funding approvals & claims','AWS invests real money (cash and credits); approvals and proof stop waste and fraud.','Funding pays for work that never happens.'],
+  ['Marketplace & private offers','Uses the customer’s existing AWS billing and contracts so procurement is faster, not slower.','Every software purchase needs a new vendor setup and contract.'],
+  ['Distributor programs','One authorized supplier can bill, support and train thousands of small resellers.','AWS would need to manage each tiny reseller one by one.'],
+  ['Launch evidence & references','Ties partner benefits to real customer outcomes, not promises.','Benefits flow to partners who never deliver.']
+];
+
+/* Tier ladder & readiness */
+const TRTIERS = [
+  {t:'Registered', c:'var(--muted)', need:['Register in Partner Central','Accept terms, complete profile, name an Alliance Lead'], get:['Training and accreditations','Partner Central tools','List on AWS Marketplace']},
+  {t:'Select', c:'var(--signal)', need:['4 accredited people (2 business, 2 technical)','2 people with a Foundational certification','2 people with an Associate-or-higher technical certification','3 launched opportunities, at least $1,500 total monthly AWS revenue'], get:['Listing in the Partner Solutions Finder','More funding programs','Co-sell support begins']},
+  {t:'Advanced', c:'var(--accent)', need:['8 accredited people, 4 Foundational certified','6 technical certified (at least 3 Professional or Specialty)','20 launched opportunities, at least $10,000 total monthly AWS revenue','Partner business plan'], get:['Access to Competency programs','Larger funding eligibility','Stronger badge for marketing']},
+  {t:'Premier', c:'var(--violet)', need:['25 technical certified (at least 10 Professional or Specialty)','50 launched opportunities, at least $50,000 total monthly AWS revenue','3 Specializations (one must be MSP, DevOps or CloudOps)','Executive business review; criteria held for 6+ months'], get:['Dedicated AWS resources and leadership alignment','Top visibility at events and in the finder','Strategic planning with AWS']}
+];
+let trTier=1;
+function trLadderSVG(){ const W=760,H=260; let g='';
+  TRTIERS.forEach((t,i)=>{ const x=40+i*175, h=50+i*45, y=H-30-h, on=i===trTier;
+    g+=`<g data-trtier="${i}" role="button" tabindex="0" aria-label="${t.t} tier" style="cursor:pointer"><rect class="gx" style="animation-delay:${i*120}ms" x="${x}" y="${y}" width="160" height="${h}" rx="10" fill="${on?t.c:'color-mix(in srgb,'+t.c+' 20%,var(--surface))'}" stroke="${t.c}" stroke-width="2.5"/><text x="${x+80}" y="${y+28}" text-anchor="middle" style="fill:${on?'var(--surface)':'var(--ink)'};font-weight:800;font-size:15px">${t.t}</text><text x="${x+80}" y="${y+46}" text-anchor="middle" style="fill:${on?'var(--surface)':'var(--muted)'};font-size:10.5px">${['join for free','first validated tier','proven depth','top partners'][i]}</text></g>`; });
+  if(!RM) g+=`<g><circle r="9" fill="var(--signal)" style="filter:drop-shadow(0 0 6px var(--signal))"/><animateMotion dur="6s" repeatCount="indefinite" path="M120 ${H-30-50-12} L295 ${H-30-95-12} L470 ${H-30-140-12} L645 ${H-30-185-12}"/></g>`;
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:560px" role="img" aria-label="Staircase of four Services Path tiers">${g}</svg></div>`; }
+function showTrTier(i){ trTier=i; const t=TRTIERS[i]; $('#trLadder').innerHTML=trLadderSVG();
+  $('#trTierD').innerHTML=`<h3 style="color:${t.c}">${t.t}</h3><div class="cols"><div><div class="eyebrow">You need</div><ul class="clean">${t.need.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="eyebrow">You get</div><ul class="clean">${t.get.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`; }
+const TRREQ = [ // key, label, select, advanced, premier
+  ['acc','Accredited people',4,8,null],['fnd','Foundational certified',2,4,null],['tec','Technical certified',2,6,25],['pro','…of which Professional/Specialty',0,3,10],['opp','Launched opportunities',3,20,50],['mrr','Total monthly AWS revenue of launches $',1500,10000,50000],['spc','Specializations (Premier: one MSP, DevOps or CloudOps)',0,0,3]
+];
+function calcTrReady(){ const box=$('#trReadyOut'); if(!box) return; const v={}; TRREQ.forEach(r=>v[r[0]]=+$('#trq-'+r[0]).value||0);
+  const tiers=[['Select',2,'var(--signal)'],['Advanced',3,'var(--accent)'],['Premier',4,'var(--violet)']];
+  box.innerHTML=tiers.map(([n,col,c])=>{ const rows=TRREQ.filter(r=>r[col]!=null && r[col]>0), done=rows.filter(r=>v[r[0]]>=r[col]).length, pct=done/rows.length;
+    return `<div class="card" style="border-left:4px solid ${c}"><div style="display:flex;gap:12px;align-items:center">${ring(pct,54,6)}<div><b>${n}</b><br><span class="small muted">${done} of ${rows.length} requirements met${n==='Premier'?' (plus executive review, 6 months held)':''}</span></div></div>${rows.map(r=>{ const p=Math.min(1,v[r[0]]/r[col]); return `<div class="small" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center"><span>${r[1]}</span><span class="mono">${r[0]==='mrr'?money(v[r[0]]):v[r[0]]} / ${r[0]==='mrr'?money(r[col]):r[col]}</span></div><div class="bar"><i style="width:${p*100}%;background:${p>=1?'var(--good)':c}"></i></div>`; }).join('')}</div>`; }).join(''); }
+
+/* Specializations */
+const TRSPEC = [
+  {n:'AWS Competency', c:'var(--accent)', who:'Services or software partners', what:'Proves expertise in an industry, use case or workload (for example Migration & Modernization, Security, Generative AI, Data & Analytics, Financial Services, Healthcare, DevOps, Amazon Connect Customer Services).', how:['Public customer case studies (anonymous ones now allowed in some cases)','Technical validation against a published checklist','Software partners pass the Foundational Technical Review first','Services partners usually need the Advanced tier'], ex:'A partner with the Migration and Modernization Competency gets found by customers planning data center exits.'},
+  {n:'AWS Service Delivery', c:'var(--signal)', who:'Services partners', what:'Proves the partner delivers a specific AWS service well (for example Amazon RDS, AWS Lambda, Amazon EKS, Amazon CloudFront).', how:['Customer case studies using that service','Architecture and documentation review by Partner Solutions Architects','Public case studies optional but encouraged'], ex:'An “Amazon RDS Delivery” partner is a safe pick for a database migration.'},
+  {n:'AWS Service Ready', c:'var(--violet)', who:'Software partners', what:'Proves a software product works well with a specific AWS service.', how:['Product integration validated','Customer examples','Foundational Technical Review'], ex:'A monitoring tool “Service Ready” for Amazon EKS.'},
+  {n:'AWS Managed Service Provider (MSP)', c:'var(--good)', who:'Services partners running customer environments', what:'Proves next-generation managed services: monitoring, automation, security, cost optimization, 24/7 operations.', how:['Detailed self-assessment against the MSP checklist','Independent third-party audit','Public case studies','Renewal audits over time'], ex:'Required (or DevOps/CloudOps) for one of Premier’s three Specializations.'}
+];
+let trSpec=0;
+function showTrSpec(i){ trSpec=i; const s=TRSPEC[i]; $('#trSpecD').innerHTML=`<h3 style="color:${s.c}">${s.n}</h3><p><b>For:</b> ${s.who}. ${s.what}</p><div class="cols"><div><div class="eyebrow">How you earn it</div><ul class="clean">${s.how.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><div class="eyebrow">Example</div><p class="small">${s.ex}</p></div></div>`; document.querySelectorAll('[data-trspec]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.trspec===i)); }
+const TRSPECFLOW = [
+  {t:'Pick the right one', d:'Choose a Specialization that matches work you already do and customers you want more of.', do:['List your last 10 projects by service and industry','Find the Specialization that fits most of them'], check:['Do we have enough real projects?'], tools:['Specializations catalog, PDM']},
+  {t:'Check prerequisites', d:'Tier, certifications, and for software the Foundational Technical Review.', do:['Compare the validation checklist with your team'], check:['All prerequisites met before applying'], tools:['Partner Central programs']},
+  {t:'Gather evidence', d:'Customer case studies, architecture diagrams, runbooks, project documents.', do:['Request customer approval for case studies early','Store evidence in one folder per project'], check:['Every checklist item has a document'], tools:['Shared drive, video team for case studies']},
+  {t:'Self-assess', d:'Answer every checklist control with evidence and links.', do:['Have an engineer and an ops person review it'], check:['No “we plan to”: only what’s done'], tools:['Validation checklist']},
+  {t:'Technical validation', d:'AWS Partner Solutions Architects review your answers and may hold a live session. MSP uses a third-party auditor.', do:['Prepare the engineers who did the work to present'], check:['Gaps fixed and resubmitted'], tools:['PSA review / audit']},
+  {t:'Badge & promote', d:'You appear in the Partner Solutions Finder with the badge; AWS sellers can find you.', do:['Update website, listing, decks','Announce with a short video'], check:['Finder profile updated'], tools:['PSF, marketing']},
+  {t:'Maintain', d:'Keep certifications, evidence and renewals current; requirements are rechecked.', do:['Calendar renewal dates','Track certification expiry'], check:['No lapses'], tools:['Tracker owned by AdminOps']}
+];
+
+/* Distributor two-tier diagram */
+function trDistSVG(){ const W=860,H=340; let g='';
+  const aws=[90,170], dist=[300,170], res=[[530,60],[530,170],[530,280]], cli=[[760,28],[760,80],[760,140],[760,192],[760,250],[760,298]];
+  const P=(a,b)=>`M${a[0]} ${a[1]} C ${(a[0]+b[0])/2} ${a[1]}, ${(a[0]+b[0])/2} ${b[1]}, ${b[0]} ${b[1]}`;
+  const edges=[[aws,dist,'var(--accent)'],...res.map(r=>[dist,r,'var(--bad)']),...cli.map((c,i)=>[res[Math.floor(i/2)],c,'var(--good)'])];
+  edges.forEach(([a,b,c],i)=>{ const p=P(a,b); g+=`<path d="${p}" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="2.5"/>`; if(!RM) g+=`<circle r="5" fill="${c}" opacity="0"><set attributeName="opacity" to="1" begin="${i*.25}s"/><animateMotion dur="2.2s" begin="${i*.25}s" repeatCount="indefinite" path="${p}"/></circle>`; });
+  const node=(p,t,s,c,w=150)=>`<rect x="${p[0]-w/2}" y="${p[1]-24}" width="${w}" height="48" rx="12" fill="var(--surface)" stroke="${c}" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]-2}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:12.5px">${t}</text><text x="${p[0]}" y="${p[1]+14}" text-anchor="middle" style="fill:var(--muted);font-size:10px">${s}</text>`;
+  g+=node(aws,'AWS','services · programs','var(--accent)',130)+node(dist,'Distributor','billing · credit · enablement','var(--bad)',170);
+  res.forEach((r,i)=>g+=node(r,'Reseller '+(i+1),'local IT partner','var(--good)',140));
+  cli.forEach((c,i)=>g+=`<circle cx="${c[0]}" cy="${c[1]}" r="17" fill="var(--signal-soft)" stroke="var(--signal)" stroke-width="2"/><text x="${c[0]}" y="${c[1]+4}" text-anchor="middle" style="fill:var(--ink);font-size:10px;font-weight:700">C${i+1}</text>`);
+  [[90,320,'1 company'],[300,320,'a few per country'],[530,330,'thousands'],[760,334,'many thousands']].forEach(l=>g+=`<text x="${l[0]}" y="${l[1]}" text-anchor="middle" style="fill:var(--muted);font-size:10.5px;font-family:var(--mono)">${l[2].toUpperCase()}</text>`);
+  return `<div class="pipe"><svg viewBox="0 0 ${W} ${H}" style="min-width:660px" role="img" aria-label="Two-tier model: AWS to distributor to many resellers to many clients">${g}</svg></div>`; }
+const TRDIST = [
+  ['Recruit resellers','Find IT companies that sell to small and mid-size customers and bring them to AWS.'],
+  ['Onboard & enable','Partner Central setup, accreditations, certification bootcamps, sales training.'],
+  ['Bill & finance','Pay AWS, bill resellers monthly in local currency, give credit terms, consolidate invoices.'],
+  ['Provide tools','Portals for provisioning accounts, cost reports, margin settings and bundles.'],
+  ['Technical help','Pre-sales architects, quoting help, sometimes first-line support behind the reseller.'],
+  ['Marketing','Campaign kits and development funds passed to resellers.'],
+  ['Marketplace & CPPO','Help resellers sell Marketplace software through channel partner private offers.'],
+  ['Program management','Track reseller performance, incentives and compliance for AWS.']
+];
+
+/* Myths */
+const TRMYTH = [
+  ['“Clients must go through a partner to use AWS.”','False. Anyone can open an AWS account and buy directly. Partners are optional, and chosen for skills, accountability and convenience.'],
+  ['“Partners just mark up AWS and add nothing.”','Resale is usually a small part of a partner’s value. Most value is people: design, migration, security, operations and outcomes AWS doesn’t provide.'],
+  ['“AWS would rather do everything itself.”','AWS deliberately works through partners to reach more customers than its own teams could; its own consultants often bring partners in.'],
+  ['“A higher tier always means a better partner for me.”','Tier shows scale. For a specific job, Specializations and similar case studies matter more.'],
+  ['“Distributors make things more expensive.”','For small resellers they often make things possible: billing, credit and training they couldn’t set up alone.'],
+  ['“The process exists to slow deals down.”','Most of it prevents conflict, waste and risk. Done well (ACE hygiene, private offers), it speeds deals up.']
+];
+
+/* Game */
+const TRGAME = [
+  ['A two-person startup with strong engineers wants to launch an app next week.',0],
+  ['A national bank with a huge AWS commitment and its own AWS account team.',1],
+  ['A hospital wants its patient records system migrated, secured and run 24/7.',2],
+  ['A small school already buys laptops and Microsoft licences from a local IT company.',3],
+  ['A retailer wants a generative AI assistant built and needs someone accountable for results.',2],
+  ['A freelance designer wants to host a portfolio site.',0]
+];
+let trgI=0, trgScore=0, trgDone=false;
+function renderTrg(){ const box=$('#trgBox'); if(!box) return;
+  if(trgI>=TRGAME.length){ box.innerHTML=`<span class="eyebrow">Result</span><div class="out">${trgScore} / ${TRGAME.length}</div><p>${trgScore>=5?'You can explain the ecosystem to anyone.':trgScore>=3?'Good. Revisit the four routes above.':'Explore the routes and try again.'}</p><div><button class="btn" type="button" id="trgRestart">Play again</button></div>`; return; }
+  const q=TRGAME[trgI]; trgDone=false;
+  box.innerHTML=`<div style="display:flex;justify-content:space-between"><span class="eyebrow">Client ${trgI+1} of ${TRGAME.length}</span><span class="eyebrow">Score ${trgScore}</span></div><div class="bar"><i style="width:${trgI/TRGAME.length*100}%"></i></div><p style="margin:0"><b>${q[0]}</b></p><div class="grid" style="gap:8px">${TRROUTES.map((r,i)=>`<button type="button" class="opt" data-trg="${i}">${r.n}</button>`).join('')}</div><div id="trgFb"></div>`; }
+
+V.tiers = () => `
+  <header class="section"><span class="eyebrow">Chapter 00 · Ecosystem</span><h1>Tiers, Specializations &amp; distributors</h1>
+  <p class="lede">Why are there so many people and steps between AWS and the client? Can’t the client just use AWS directly? This chapter answers that honestly, then walks through partner tiers, Specialization requirements, what distributors do, and what every role in the chain actually does all day.</p></header>
+
+  <section class="section"><div class="card tint" style="display:grid;gap:8px"><span class="eyebrow">The short answer</span><h2 style="margin:0">Yes, a client can host on AWS directly.</h2><p>Anyone with a payment card can open an AWS account in minutes and run anything, with no partner involved. Many startups do exactly that. Partners, resellers and distributors exist because most organizations don’t just need servers: they need <b>people who can design, build, secure, migrate, run and bill for it</b>, someone <b>accountable for the result</b>, and often a <b>local supplier</b> with invoices, currency and payment terms they can work with.</p></div></section>
+
+  <section class="section"><header><h2>Four ways a client can use AWS</h2><p class="muted">Pick a route to see who is involved, what each hop adds, and the trade-offs.</p></header>
+  <div class="chips">${TRROUTES.map((r,i)=>`<button class="chip" type="button" data-trroute="${i}" aria-pressed="${i===trRoute}">${r.n}</button>`).join('')}</div>
+  <div class="detail" id="trRouteD"></div></section>
+
+  <section class="section"><header><h2>Building blocks vs outcomes: the gap partners fill</h2></header>
+  <div class="card">${trGapSVG()}</div></section>
+
+  <section class="section"><header><h2>What all these people actually do</h2><p class="muted">Pick an organization. Each card says what the role does, and what breaks without it.</p></header>
+  <div class="chips">${Object.keys(TRPEOPLE).map(k=>`<button class="chip" type="button" data-trorg="${k}" aria-pressed="${k===trOrg}" style="border-color:${TRPEOPLE[k].c}">${k}</button>`).join('')}</div>
+  <div class="grid g3" id="trPeople"></div></section>
+
+  <section class="section"><header><h2>Why so much process?</h2><p class="muted">Every step exists to stop a specific problem. Click a card to see what would go wrong without it.</p></header>
+  <div class="grid g3">${TRWHY.map((w,i)=>`<button type="button" class="flip tall" data-flip="t${i}"><span class="fr"><b>${w[0]}</b><span class="small">${w[1]}</span><span class="small muted">tap: without it →</span></span><span class="bk small"><b>Without it</b>${w[2]}</span></button>`).join('')}</div></section>
+
+  <section class="section"><header><h2>The partner tier staircase (Services Path)</h2><p class="muted">Click a step for requirements and benefits.</p></header>
+  <div class="card" id="trLadder"></div><div class="detail" id="trTierD"></div>
+  <p class="small muted">Software, Hardware, Training and Distribution partners follow their own paths. Requirements change; always confirm in Partner Central before planning.</p></section>
+
+  <section class="section"><header><h2>Tier readiness tracker</h2><p class="muted">Enter your company’s current numbers to see how close you are to each tier.</p></header>
+  <div class="grid g2"><div class="card">${TRREQ.map(r=>`<label class="field">${r[1]}<input type="number" id="trq-${r[0]}" data-trq="1" value="${{acc:5,fnd:3,tec:4,pro:1,opp:9,mrr:6200,spc:0}[r[0]]}" min="0" step="${r[0]==='mrr'?500:1}"></label>`).join('')}</div><div class="grid" id="trReadyOut" style="gap:10px"></div></div></section>
+
+  <section class="section"><header><h2>Specializations: proof of expertise</h2><p class="muted">Four kinds. Tiers show size; Specializations show what you’re proven at.</p></header>
+  <div class="chips">${TRSPEC.map((s,i)=>`<button class="chip" type="button" data-trspec="${i}" aria-pressed="${i===trSpec}">${s.n}</button>`).join('')}</div>
+  <div class="detail" id="trSpecD"></div>
+  <h3>How a Specialization is earned</h3>
+  ${flow('trspec', FLOWS.trspec = TRSPECFLOW, {pipe:true, label:'Step'})}</section>
+
+  <section class="section"><header><h2>Distributors: the two-tier model</h2><p class="muted">AWS can’t personally manage thousands of small IT companies around the world. Distributors do it for them.</p></header>
+  <div class="card">${trDistSVG()}</div>
+  <div class="grid g4">${TRDIST.map((d,i)=>`<div class="card" style="animation:rise .4s ${i*50}ms both"><span class="tag" style="justify-self:start;color:var(--bad);background:var(--bad-soft);border-color:transparent">${i+1}</span><h4>${d[0]}</h4><p class="small">${d[1]}</p></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h4>One-tier (Solution Provider)</h4><p class="small">A larger partner resells AWS directly from AWS and provides first-line support for those accounts.</p></div><div class="card"><h4>Two-tier (via distributor)</h4><p class="small">The reseller buys through an invite-only AWS Distributor, which handles billing, credit, tools and enablement.</p></div></div>
+  <div class="card warnc"><p class="small"><b>New in late 2025: Billing Transfer.</b> Channel partners in the Solution Provider and Distribution programs can resell using Billing Transfer: the partner takes over paying the customer’s AWS bill while the customer keeps full control of its own AWS Organization. Switching partners no longer means rebuilding accounts.</p></div></section>
+
+  <section class="section"><header><h2>One small deal through every middleman</h2><p class="muted">A school buys AWS backups and a new website from its local IT company.</p></header>
+  ${flow('trstory', FLOWS.trstory = [
+    {t:'School asks its IT company', d:'The school already trusts its local IT provider for laptops and email.', cols:[['Who',['Client: school business manager']],['Why not AWS direct?',['No cloud skills on staff','Needs a local invoice, payment by purchase order']]]},
+    {t:'Reseller designs the solution', d:'The IT company proposes S3 backups plus a small website on Amplify, with monthly support.', cols:[['Who',['Reseller engineer and salesperson']],['Adds',['Design, setup, training, support']]]},
+    {t:'Distributor provisions & bills', d:'The reseller creates the AWS account through its distributor’s portal; the distributor bills the reseller monthly in local currency.', cols:[['Who',['Distributor billing and partner team']],['Adds',['Credit terms, tools, cost reports, AWS program access']]]},
+    {t:'AWS runs the infrastructure', d:'The services run in an AWS Region; AWS backs the distributor and reseller with programs and support.', cols:[['Who',['AWS services, channel teams']],['Adds',['Reliable infrastructure, incentives, escalation path']]]},
+    {t:'Everyone is paid', d:'School pays the reseller (AWS usage + services). Reseller pays the distributor. Distributor pays AWS. Each keeps a margin for the work it does.', cols:[['Money',['School → reseller → distributor → AWS']],['Your part (at a partner)',['Invoice accurately, reconcile monthly, track margins']]]}
+  ], {pipe:true, label:'Step'})}</section>
+
+  <section class="section"><header><h2>Myths vs facts</h2><p class="muted">Click to flip.</p></header>
+  <div class="grid g3">${TRMYTH.map((m,i)=>`<button type="button" class="flip tall" data-flip="y${i}"><span class="fr"><span class="tag" style="justify-self:start;color:var(--bad);background:var(--bad-soft);border-color:transparent">Myth</span><b>${m[0]}</b><span class="small muted">tap for the fact</span></span><span class="bk small"><span class="tag a" style="justify-self:start">Fact</span>${m[1]}</span></button>`).join('')}</div></section>
+
+  <section class="section"><header><h2>Game: which route fits this client?</h2></header>
+  <div class="card" id="trgBox" style="max-width:760px"></div></section>
+
+  <p class="small muted">Tier minimums as published by AWS and widely reported in 2026; AWS updates them periodically, so confirm in Partner Central. Route scores are illustrative.</p>
+`;
+function initTr(){ showTrRoute(trRoute); renderTrPeople(); showTrTier(trTier); calcTrReady(); showTrSpec(trSpec); trgI=0; trgScore=0; renderTrg(); }
+document.addEventListener('click', e=>{ const t=e.target; if(!t.closest) return;
+  const r=t.closest('[data-trroute]'); if(r){ showTrRoute(+r.dataset.trroute); return; }
+  const o=t.closest('[data-trorg]'); if(o){ trOrg=o.dataset.trorg; renderTrPeople(); return; }
+  const ti=t.closest('[data-trtier]'); if(ti){ showTrTier(+ti.dataset.trtier); return; }
+  const sp=t.closest('[data-trspec]'); if(sp){ showTrSpec(+sp.dataset.trspec); return; }
+  const g=t.closest('[data-trg]'); if(g && !trgDone){ trgDone=true; const q=TRGAME[trgI], ok=+g.dataset.trg===q[1]; if(ok) trgScore++;
+    document.querySelectorAll('[data-trg]').forEach((b,i)=>{ b.disabled=true; if(i===q[1]) b.classList.add('right'); else if(b===g) b.classList.add('wrong'); });
+    $('#trgFb').innerHTML=`<p class="small" style="margin:8px 0">${ok?'<b style="color:var(--good)">Good fit.</b>':'<b style="color:var(--bad)">Better fit:</b>'} ${TRROUTES[q[1]].n}. ${TRROUTES[q[1]].fit}</p><button class="btn" type="button" id="trgNext">${trgI<TRGAME.length-1?'Next →':'See result'}</button>`; return; }
+  if(t.id==='trgNext'){ trgI++; renderTrg(); return; }
+  if(t.id==='trgRestart'){ trgI=0; trgScore=0; renderTrg(); return; }
+});
+document.addEventListener('input', e=>{ if(e.target.dataset && e.target.dataset.trq) calcTrReady(); });
+
 /* ================= ROUTER & EVENTS ================= */
 function route(){
   let id = (location.hash||'').slice(1);
@@ -6679,6 +6934,7 @@ function route(){
   if(id==='incidents') initIncidents();
   if(id==='pcentral') initPc();
   if(id==='marketplace') initMk();
+  if(id==='tiers') initTr();
   if(id==='cloudgtm') initGtm();
   if(id==='whouses'){ showPipeSel(pipeSel); renderCos(); gameI=0; gameScore=0; renderGame(); }
   if(id==='cloudfin') calcMF();
@@ -6875,7 +7131,7 @@ document.addEventListener('input', e => {
   if(e.target.dataset.kf) kpiField(e.target, false);
 });
 document.addEventListener('change', e => { if(e.target.dataset.kf) kpiField(e.target, true); if(e.target.dataset.vf){ const l=valLoad(); delete l[+e.target.dataset.vi].ex; store.set('value', l); renderVal(); } });
-document.addEventListener('keydown', e => { const sv = e.target.closest && e.target.closest('svg [data-pipe], svg [data-portal], svg [data-rr], svg [data-otree], svg [data-seq], svg [data-biz], svg [data-req], svg [data-dayb], svg [data-mot], svg [data-co], svg [data-inc], svg [data-pcm], svg [data-pcrev], svg [data-frs], svg [data-mkrole], svg [data-gtml], svg [data-gmot]'); if(sv && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); sv.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
+document.addEventListener('keydown', e => { const sv = e.target.closest && e.target.closest('svg [data-pipe], svg [data-portal], svg [data-rr], svg [data-otree], svg [data-seq], svg [data-biz], svg [data-req], svg [data-dayb], svg [data-mot], svg [data-co], svg [data-inc], svg [data-pcm], svg [data-pcrev], svg [data-frs], svg [data-mkrole], svg [data-gtml], svg [data-gmot], svg [data-trtier]'); if(sv && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); sv.dispatchEvent(new MouseEvent('click',{bubbles:true})); return; }
   const a = e.target.closest && e.target.closest('[data-ai]'); if(a && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); showAI(+a.dataset.ai); } });
 function kpiField(el, rerender){ const l = kpiLoad(), i = +el.dataset.ki; if(!l[i]) return; l[i][el.dataset.kf] = el.value; delete l[i].ex; kpiSave(l);
   if(rerender || el.dataset.kf!=='n'){ const row = el.closest('.kpirow'), s = kpiStatus(l[i]); row.querySelector('.pill').textContent = s[0]; row.querySelector('.pill').style.color = s[1]; const bar = row.querySelector('.kbar i'); bar.style.width = (s[2]/1.2*100)+'%'; bar.style.background = s[1]; const tg = row.querySelector('.tag'); if(tg) tg.remove(); } }
